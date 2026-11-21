@@ -1,18 +1,26 @@
 # Supplier Risk & Resilience Decision Support System
 
-**Week 10 research prototype | Synthetic healthcare procurement data | Human-in-the-loop**
+## Evaluation Report
+
+**[Week 11 Evaluation Report ? Model Validation and Application Testing](docs/WEEK_11_EVALUATION_REPORT.md)**
+
+This report documents the evaluation design, data-leakage checks, model performance and baseline comparisons, attempted improvements, final model-selection decisions, developer-led application testing, and remaining limitations.
+
+**Three-screen research prototype | Synthetic healthcare procurement data | Human-in-the-loop**
 
 ## Research report and application demonstration
 
 The following materials accompany the research prototype:
 
 - **[Week 10 Progress Report](docs/Progress_Report.docx):** Documents the research purpose, predictive models, evaluation evidence, application functionality, and limitations.
-- **[Application Demonstration Video](media/Demonstration_Video.mp4):** Recorded walkthrough of the Streamlit decision-support application.
+- **[Application Demonstration Video](media/Demonstration_Video.mp4):** Recorded walkthrough of the earlier Streamlit release.
+- **[Consolidated Model Evaluation and Selection Report](docs/MODEL_EVALUATION_REPORT.md):** Documents the current development-validation results and model-selection decisions.
 
-Both materials describe a research prototype using synthetic data. The application and its predictions are not validated for real-world clinical or procurement decisions.
+These materials document a research prototype using synthetic data. The application and its predictions are not validated for real-world clinical or procurement decisions.
 
 ## Purpose and intended use
-This nine-screen Streamlit application helps a supply or inventory manager review supplier purchase-order risk, retrospective shortage scenarios, predictive KPI estimates, and human decisions. It is an academic prototype based on synthetic data, not a clinically or operationally validated decision system. Model predictions and what-if changes are not causal effects.
+
+This three-screen Streamlit application helps a supply or inventory manager monitor supplier purchase-order risk, review retrospective shortage scenarios, examine predictive KPI estimates, and record human decisions. It is an academic research prototype based on synthetic healthcare procurement data, not a clinically or operationally validated decision system. Model predictions and what-if changes are not causal effects.
 
 ## Quick start (Windows PowerShell)
 Use Python 3.13 with a clean virtual environment. From the release folder:
@@ -21,59 +29,92 @@ Use Python 3.13 with a clean virtual environment. From the release folder:
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m streamlit run app_w10_4b.py
+python -m streamlit run app/app_3screen_week12_filters.py
 ```
 
-The listed Python version reflects the previously tested local environment. **A separate clean-environment installation and nine-screen runtime test were completed successfully by the project owner.** If `py -3.13` is unavailable, install a compatible Python version before running these commands. Do not use the original project's virtual environment as proof of clean-install reproducibility.
+Python 3.13 was used in the project's local testing. The reorganized three-screen application has been launched and interactively checked using the approved synthetic database and frozen model artifacts. A fresh-clone installation and independent clean-environment verification of this reorganized version have not yet been completed.
 
-## Required release assets
-- `app_w10_4b.py`: final Streamlit entry point, with supporting `.py` modules in the release root.
-- `supplier_risk_output/supplier_risk.db`: approved synthetic SQLite database (approximately 159 MB).
-- `predictive_model_output/random_forest.joblib`: KPI 1 frozen classifier.
-- `w10_2b_model_output/kpi2_shortage_validation_selected.joblib`: KPI 2 frozen regressor.
-- `w10_2b_model_output/kpi3_emergency_premium_validation_selected.joblib`: KPI 3 frozen direct-premium regressor.
-- `predictive_model_lock/model_lock_manifest.json`: model-lock metadata used by KPI 1.
-- `w10_2a_dataset_output/validation.csv`: reference data needed for on-demand local explanation.
-- `requirements.txt`: dependency specification; installation was tested in a separate clean Python environment.
+The earlier nine-screen release passed a separate clean-environment installation and runtime test. That historical result should not be treated as verification of the reorganized application.
 
-Keep these relative paths unchanged. If a file is withheld for sharing reasons, supply authorized access instructions; a missing required asset prevents full functionality.
+## Required application assets
+
+- `app/app_3screen_week12_filters.py`: current three-screen Streamlit entry point.
+- `src/`: supporting modules for operational review, predictive scoring, scenarios, explanations, and decision support.
+- `data/supplier_risk.db`: approved synthetic SQLite database.
+- `models/frozen/random_forest.joblib`: KPI 1 frozen classifier.
+- `models/frozen/kpi2_shortage_validation_selected.joblib`: KPI 2 frozen regressor.
+- `models/frozen/kpi3_emergency_premium_validation_selected.joblib`: KPI 3 frozen direct-premium regressor used in historical model evaluation and applicable scoring paths.
+- `models/frozen/model_lock_manifest.json`: frozen-model metadata.
+- `data/validation.csv`: validation reference data used for on-demand explanations.
+- `requirements.txt`: Python dependency specification.
+
+The reorganized application uses these paths by default. Historical release files and their original paths are retained separately for provenance and reproducibility. If an asset is withheld for sharing reasons, authorized access instructions are required; missing assets may prevent full application functionality.
 
 ## Three KPIs and models
-| KPI | Outcome and model | Independent test result | Decision relevance |
+
+The current application presents three complementary indicators:
+
+| KPI | Selected approach | Development-validation finding | Decision relevance |
 | --- | --- | --- | --- |
-| 1. Late delivery | Random forest classifier estimating probability of delivery after the promised date | ROC-AUC 0.608; uncalibrated probability | Prioritize supplier follow-up |
-| 2. Incremental shortage | Random forest regressor estimating additional unmet demand under delayed-receipt scenarios versus on-time baseline | MAE 1.6366 units | Evaluate potential service-continuity exposure |
-| 3. Direct emergency premium | Histogram gradient boosting regressor estimating additional emergency procurement premium | MAE 38.06 currency units | Evaluate possible financial exposure |
+| 1. Late-delivery risk | Original frozen random forest classifier | ROC-AUC 0.6201; PR-AUC 0.3300; calibration candidate rejected | Prioritize supplier follow-up |
+| 2. Incremental shortage | Frozen random forest with cumulative-maximum correction | MAE 1.5778 units; scenario-order violations reduced from 726 to 0 | Assess potential inventory exposure |
+| 3. Emergency procurement premium | Corrected predicted shortage multiplied by nonnegative unit-cost premium | MAE 20.9233 currency units; 55.14% lower than original direct-model validation MAE | Assess potential additional purchasing cost |
 
-A **separate chained KPI 3 estimate** multiplies predicted KPI 2 shortage by known unit-price premium (test MAE 19.33). It is not the direct trained KPI 3 model. KPI 2 and KPI 3 targets are synthetic retrospective simulator-derived outcomes, not observed future outcomes. Predictor lists and algorithm-selection evidence should be included in the final technical documentation before submission.
+These are **development-validation results**, not new independent final-test results.
 
-## Nine-screen workflow
-1. Weekly Risk Review
-2. PO / Supplier Detail
-3. Scenario Comparison (stored retrospective operational simulations)
-4. Management Review
-5. Predictive Risk Ranking
-6. Interactive What-If Prediction (three models)
-7. Model Validation & Explainability Evidence
-8. Integrated Decision Dashboard
-9. Options & Decision Record
+The earlier release reported independent-test results of ROC-AUC 0.608 for KPI 1, MAE 1.6366 units for KPI 2, and MAE 38.06 currency units for the direct KPI 3 model. It also reported MAE 19.33 currency units for a separate chained KPI 3 estimate. Those historical results do not constitute independent-test evaluation of the current revised methods.
 
-Each model's what-if interface compares a selected baseline with a hypothetical updated prediction, reports the difference, and generates a summary of the edited inputs, practical implications, and limitations. A prediction need not change for every edit. What-if results do not automatically update or save human decisions.
+For the evaluation methodology, model-selection rationale, comparison metrics, and limitations, see the **[Consolidated Model Evaluation and Selection Report](docs/MODEL_EVALUATION_REPORT.md)**.
 
-Global feature importance and local reference-based sampled feature contributions are separate forms of evidence. Local explanations on the integrated dashboard are computed on demand for the original selected PO, not for a hypothetical edited record. Attributions do not establish causation.
+The underlying machine-readable development-validation evidence is retained in:
 
-## Testing and verification evidence
+- `evaluation/kpi1_validation_consolidated.json`
+- `evaluation/kpi23_validation_selection.json`
+
+## Three-screen workflow
+
+1. **Overview & Risk Monitoring**
+   - Weekly Risk Review
+   - Supplier Details
+   - Integrated Dashboard
+
+2. **Predictive Analytics & What-If Scenarios**
+   - Scenario Comparison
+   - Predictive Ranking
+   - Interactive What-If
+   - Model Evidence
+
+3. **Management Insights & Decision Records**
+   - Management Review
+   - Decision Records
+
+The application combines stored historical assessments, predictive analysis, and human decision support. What-if predictions are hypothetical comparisons and do not automatically change stored operational assessments or human decisions.
+
+Global feature importance and local reference-based sampled feature contributions are separate forms of evidence. These explanations do not establish causation.
+
+## Historical release testing and verification evidence
+
+The results below document testing of earlier application releases. They are retained for provenance and should not be interpreted as a complete regression test of the reorganized three-screen application.
+
 - W10.4B manual functional tests FT-38 through FT-49: **12/12 PASS**, as reported by the project owner.
 - W10.4C local automated verification: **17 PASS, 0 FAIL, 3 NOT_EVALUATED**, including 16 unit tests passing; the unevaluated items concerned manual UI, release publication, and report review.
 - W10.5 release static checker: **29 PASS, 0 FAIL**, including four approved artifact SHA-256 matches, required file presence, and Python syntax checks.
 - Staged application browser retest: project owner confirmed Screens 5, 6 (KPI 1 what-if), and 8 (on-demand explanation) worked after adding the model-lock manifest and validation reference CSV.
 - Release hygiene scan: no local decision database, `__pycache__`, `.pyc`, or virtual-environment files detected at the time of the reported check.
 
-The project owner subsequently confirmed a successful clean-environment installation and nine-screen runtime test. Public GitHub access, fresh-clone retrieval, and SHA-256 verification of all four Git LFS assets have been completed successfully. To rerun the included regression tests from the release root:
+The project owner previously confirmed a successful clean-environment installation and nine-screen runtime test for the earlier release. Public GitHub access, fresh-clone retrieval, and SHA-256 verification of all four Git LFS assets have been completed successfully. To rerun the included regression tests from the release root:
 
 ```powershell
 python -m unittest -v test_w10_4b test_w10_3b4 test_w10_3b3b_on_demand
 ```
+
+## Current application verification
+
+The reorganized three-screen Streamlit application has passed local Python syntax checks and developer-led interactive testing of all three screens using the approved synthetic SQLite database and frozen model artifacts. The relocated application and supporting modules passed syntax checks.
+
+The Week 12 independent scenario arithmetic tests passed **12/12 (0 FAIL)**. The original test report is retained in `validation/week12/evidence/`, with reproducibility rerun reports in `validation/week12/reproducibility/`. These tests verify scenario arithmetic and must not be interpreted as independent predictive-model performance evaluation.
+
+A fresh-clone installation and independent clean-environment verification of the reorganized application have not yet been completed. No independent participant usability study has been completed. The revised KPI 2 and KPI 3 methods have not been evaluated on the independent final-test partition.
 
 ## Data, decisions, and interpretation limitations
 - The database and operational scenarios are synthetic; results should not be used to direct actual clinical procurement without further validation.
