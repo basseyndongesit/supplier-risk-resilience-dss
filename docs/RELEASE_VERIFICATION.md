@@ -1,8 +1,41 @@
 # GitHub Release Verification
 
-## Current application verification
+## Reorganized three-screen application — local verification
 
-The current nine-screen application uses `app_w11.py` as its entry point.
+Status: Work in progress on the local `repository-reorganization` branch.
+The reorganized release has not yet been committed, pushed, or verified
+through a fresh clone.
+
+### Completed local checks
+
+- Active entry point: `app/app_3screen_week12_filters.py`.
+- Supporting application modules are organized under `src/`.
+- The relocated Python files passed syntax checks.
+- The three-screen application was launched and reviewed interactively.
+- The relocated synthetic SQLite database passed its integrity check.
+- Copied database and frozen-model assets matched their source SHA-256 hashes.
+- Frozen predictive models loaded successfully from their relocated paths.
+- The independent scenario-arithmetic suite passed 12/12 targeted tests.
+- The original Week 12 validation evidence remains preserved.
+
+These checks do not establish real-world predictive validity or
+independent final-test evaluation.
+
+### Verification required before publication
+
+- Review all staged changes and confirm excluded private files.
+- Recheck application startup and essential workflows.
+- Verify Git LFS tracking and approved asset hashes.
+- Commit and publish only after project-owner approval.
+- Confirm remote Git LFS uploads and successful fresh-clone retrieval.
+- Verify application startup from the published release.
+
+The historical verification records below apply to earlier releases
+and must not be interpreted as verification of this reorganized release.
+
+## Historical nine-screen application verification
+
+The earlier nine-screen application used `app_w11.py` as its entry point.
 
 ### Development-validation evidence
 
@@ -21,7 +54,7 @@ The current nine-screen application uses `app_w11.py` as its entry point.
 - The revised KPI 2 and KPI 3 methods have not undergone independent final-test evaluation.
 - The historical release manifest and original application modules remain preserved.
 
-### Current application startup
+### Historical nine-screen application startup
 
 From the repository root, with dependencies installed:
 
@@ -56,7 +89,7 @@ These results were reported from local project-owner testing.
 9. Verify public repository access.
 10. Verify that a fresh clone retrieves the required assets.
 
-## Application startup
+## Historical initial-release application startup
 
 Use Python 3.13 from the repository root.
 

@@ -2,7 +2,7 @@
 
 ## Evaluation Report
 
-**[Week 11 Evaluation Report ? Model Validation and Application Testing](WEEK_11_EVALUATION_REPORT.md)**
+**[Week 11 Evaluation Report ? Model Validation and Application Testing](../../docs/WEEK_11_EVALUATION_REPORT.md)**
 
 This report documents the evaluation design, data-leakage checks, model performance and baseline comparisons, attempted improvements, final model-selection decisions, developer-led application testing, and remaining limitations.
 
@@ -12,9 +12,9 @@ This report documents the evaluation design, data-leakage checks, model performa
 
 The following materials accompany the research prototype:
 
-- **[Week 10 Progress Report](docs/Progress_Report.docx):** Documents the research purpose, predictive models, evaluation evidence, application functionality, and limitations.
-- **[Application Demonstration Video](media/Demonstration_Video.mp4):** Recorded walkthrough of the earlier Streamlit release.
-- **[Consolidated Model Evaluation and Selection Report](docs/MODEL_EVALUATION_REPORT.md):** Documents the current development-validation results and model-selection decisions.
+- **[Week 10 Progress Report](../../docs/Progress_Report.docx):** Documents the research purpose, predictive models, evaluation evidence, application functionality, and limitations.
+- **[Application Demonstration Video](demonstration/Final_DSS_Validation_Demonstration.mp4):** Final Week 12 demonstration of the three-screen application and validation findings.
+- **[Consolidated Model Evaluation and Selection Report](../../docs/MODEL_EVALUATION_REPORT.md):** Documents the current development-validation results and model-selection decisions.
 
 These materials document a research prototype using synthetic data. The application and its predictions are not validated for real-world clinical or procurement decisions.
 
@@ -28,19 +28,19 @@ Use Python 3.13 with a clean virtual environment. From the release folder:
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m streamlit run app_3screen_week12_filters.py
+python -m streamlit run app/app_3screen_week12_filters.py
 ```
 
 The listed Python version reflects the previously tested local environment. **A separate clean-environment installation and nine-screen runtime test were completed for an earlier release; a fresh-install test of the updated three-screen entry point is not yet documented.** If `py -3.13` is unavailable, install a compatible Python version before running these commands. Do not use the original project's virtual environment as proof of clean-install reproducibility.
 
 ## Required release assets
-- `app_3screen_week12_filters.py`: updated three-screen Streamlit entry point with supplier/item filters (ensure this file is committed to the repository). `app_3screen.py` is the earlier three-screen version. `app_w11.py` is the historical nine-screen entry point. Supporting modules include `w11_whatif.py`, `w11_model_evidence.py`, `w11_scenario_scoring.py`, and `w11_dashboard.py`. The previous application entry point, `app_w10_4b.py`, is retained for historical reproducibility.
-- `supplier_risk_output/supplier_risk.db`: approved synthetic SQLite database (approximately 159 MB).
-- `predictive_model_output/random_forest.joblib`: KPI 1 frozen classifier.
-- `w10_2b_model_output/kpi2_shortage_validation_selected.joblib`: KPI 2 frozen regressor.
-- `w10_2b_model_output/kpi3_emergency_premium_validation_selected.joblib`: KPI 3 frozen direct-premium regressor.
-- `predictive_model_lock/model_lock_manifest.json`: model-lock metadata used by KPI 1.
-- `w10_2a_dataset_output/validation.csv`: reference data needed for on-demand local explanation.
+- `app/app_3screen_week12_filters.py`: active three-screen Streamlit entry point with supplier/item filters. Its supporting Python modules are organized under `src/`. `app_3screen.py` is the earlier three-screen version. `app_w11.py` is the historical nine-screen entry point. Supporting modules include `w11_whatif.py`, `w11_model_evidence.py`, `w11_scenario_scoring.py`, and `w11_dashboard.py`. The previous application entry point, `app_w10_4b.py`, is retained for historical reproducibility.
+- `data/supplier_risk.db`: approved synthetic SQLite database (approximately 159 MB).
+- `models/frozen/random_forest.joblib`: KPI 1 frozen classifier.
+- `models/frozen/kpi2_shortage_validation_selected.joblib`: KPI 2 frozen regressor.
+- `models/frozen/kpi3_emergency_premium_validation_selected.joblib`: KPI 3 frozen direct-premium regressor.
+- `models/frozen/model_lock_manifest.json`: model-lock metadata used by KPI 1.
+- `data/validation.csv`: reference data needed for on-demand local explanation.
 - `requirements.txt`: dependency specification; installation was tested in a separate clean Python environment.
 
 Keep these relative paths unchanged. If a file is withheld for sharing reasons, supply authorized access instructions; a missing required asset prevents full functionality.
@@ -59,7 +59,7 @@ These are **development-validation results**, not new independent final-test res
 
 The earlier release reported independent-test results of ROC-AUC 0.608 for KPI 1, MAE 1.6366 units for KPI 2, and MAE 38.06 currency units for the direct KPI 3 model. It also reported MAE 19.33 currency units for a separate chained KPI 3 estimate. Those historical results do not constitute independent-test evaluation of the current revised methods.
 
-For the evaluation methodology, model-selection rationale, comparison metrics, and limitations, see the **[Consolidated Model Evaluation and Selection Report](docs/MODEL_EVALUATION_REPORT.md)**.
+For the evaluation methodology, model-selection rationale, comparison metrics, and limitations, see the **[Consolidated Model Evaluation and Selection Report](../../docs/MODEL_EVALUATION_REPORT.md)**.
 
 The underlying machine-readable development-validation evidence is retained in:
 
@@ -74,7 +74,9 @@ The underlying machine-readable development-validation evidence is retained in:
 The system supports three decisions: DR-01 identify purchase orders for management review; DR-02 compare delivery-delay scenarios; and DR-03 record a management response. Rule-based management-review flags and model-estimated late-delivery probabilities are different signals. Stored retrospective simulator outcomes are not observed losses or causal forecasts.
 
 ## Week 12–13 validation and submission evidence
-The November 2026 validation matrix contains **28 tests: 5 Pass, 21 Partial Pass, and 2 Not Tested**. Partial Pass denotes incomplete acceptance-criterion evidence, not necessarily a software failure. A targeted script reported **28/28 checks passed**; that result does **not** mean all 28 matrix tests passed.
+The original November 2026 validation triage contained **28 tests: 5 Pass, 21 Partial Pass, and 2 Not Tested**.
+
+The subsequent evidence-reconciled matrix records **15 Pass, 13 Partial Pass, and 0 Not Tested**, retaining all 28 tests and their original acceptance criteria. Partial Pass denotes incomplete acceptance-criterion evidence, not necessarily a software failure. A targeted script reported **28/28 checks passed**; that result does **not** mean all 28 matrix tests passed.
 
 The updated supplier/item filters were demonstrated in Streamlit on 2026-10-09: Supplier 004 + Pharmacy Supplies Item 054 returned one matching PO (8138). The targeted database audit reported 60/60 SQL filter comparisons and 10/10 sampled screening reconciliations; full independent user-task accuracy and all browser combinations have not been established.
 
@@ -84,7 +86,7 @@ The final integrated demonstration presents the Supplier Risk Decision Support S
 
 The recording includes the three-screen application workflow, the typical scenario (PO 4), the challenging scenario (PO 23938), predictive-model evidence, management decision recording, and outstanding limitations.
 
-**[View or download the final demonstration video](validation/week12/demonstration/Final_DSS_Validation_Demonstration.mp4)**
+**[View or download the final demonstration video](demonstration/Final_DSS_Validation_Demonstration.mp4)**
 
 The recording integrates the functional demonstration and validation-matrix walkthrough requirements.
 
@@ -92,9 +94,9 @@ The recording integrates the functional demonstration and validation-matrix walk
 
 **T21 changed from Partial Pass to Pass** after a live three-screen walkthrough using **PO 4**, historical review date **2024-12-26**. The order was located on Screen 1 and selected using the exact sidebar search value `4` (rather than `04`). Screen 2 displayed **2 baseline stockout days** and **5.33 units of baseline unmet demand**. The stored 3/5/7-day scenarios showed incremental shortages of **8.60 / 14.33 / 20.07 units** and emergency premiums of **$17.20 / $28.67 / $40.13**, matching the previously checked database results.
 
-On Screen 3, a clearly marked **QA TEST** decision to **Contact supplier** was saved with a rationale. The decision appeared in the history and the tester confirmed that it remained visible after a browser refresh. This verifies the tested typical-case workflow in the current application environment; **it does not establish persistence across cloud redeployments or generalized user-task performance**. All other matrix statuses are unchanged.
+On Screen 3, a clearly marked **QA TEST** decision to **Contact supplier** was saved with a rationale. The decision appeared in the history and the tester confirmed that it remained visible after a browser refresh. This verifies the tested typical-case workflow in the current application environment; **it does not establish persistence across cloud redeployments or generalized user-task performance**. At the time of this T21-only verification, all other matrix statuses were unchanged; the later evidence reconciliation is documented separately below.
 
-Evidence files to include under `Week12_T21_Evidence/`:
+T21 evidence screenshots preserved under `validation/week12/evidence/screenshots/` (paths relative to the repository root):
 
 - `T21_PO4_screen1_2024-12-26.png`
 - `T21_PO4_screen2_scenarios.png`
@@ -102,16 +104,18 @@ Evidence files to include under `Week12_T21_Evidence/`:
 
 The revised KPI2/KPI3 held-out evaluation used a **reconstructed partition**, not a hash-identical replay of the original frozen test file. The revised KPI2 MAE was 1.6381 units versus 1.6366 for the original, with decreasing-shortage scenario groups reduced from 685 to zero. The revised chained KPI3 MAE was 19.3527 currency units versus 38.0622 for the original direct model. These results do not establish real-world generalizability.
 
-**Submission documents:** The current files are listed below. Their exact repository directories were not available when this README was drafted; **replace the paths with the actual committed GitHub paths and turn them into working relative links before submission**.
+**Validation documents:** The original Week 12 submission is preserved alongside the subsequent evidence-reconciled working documents. The audited versions remain subject to formal review and signoff.
 
-- Updated validation matrix: `Validation_Matrix_Week12_T21_Verified.xlsx` (**current**; replaces `Validation_Matrix_Week12_Updated.xlsx`)
-- Updated validation memo: `Week12_Validation_Memo_T21_Final.docx` (**current**; replaces `Week12_Validation_Memo_Submission_Update.docx`)
-- T21 screenshot evidence: `Week12_T21_Evidence/` (three files listed above)
-- Other validation evidence: `week12_targeted_validation_results.json`, `T02_sample.csv`, `T02_T04_audit.json` (link to their actual repository locations)
-- Reproducible test scripts: `week12_targeted_validation_windows.py` and related validation scripts, if committed (link to their actual locations)
-- Integrated demonstration recording: **add the actual recording link after uploading**
+- Original validation matrix: [Validation Matrix.xlsx](Validation%20Matrix.xlsx) — historical 5 Pass / 21 Partial Pass / 2 Not Tested.
+- Original validation memo: [Validation Memo.docx](Validation%20Memo.docx).
+- Evidence-reconciled matrix: [Supplier_DSS_Validation_Matrix_Evidence_Audited.xlsx](Supplier_DSS_Validation_Matrix_Evidence_Audited.xlsx) — 15 Pass / 13 Partial Pass / 0 Not Tested.
+- Evidence-reconciled memo: [Supplier_DSS_Validation_Memo_Evidence_Audited.docx](Supplier_DSS_Validation_Memo_Evidence_Audited.docx).
+- T21 screenshot evidence: [Screen 1 — PO 4](evidence/screenshots/T21_PO4_screen1_2024-12-26.png), [Screen 2 — scenarios](evidence/screenshots/T21_PO4_screen2_scenarios.png), and [decision saved and retrieved](evidence/screenshots/T21_PO4_decision_saved_and_retrieved.png).
+- Validation evidence: [Database reconciliation](evidence/Week12_Database_Reconciliation.json), [final model and decision checks](evidence/Week12_Final_Model_and_Decision_Check_Report.json), [KPI 2/3 evidence audit](evidence/Week12_KPI23_Evidence_Audit.json), [UI/data reconciliation](evidence/Week12_UI_Data_Reconciliation_Result.json), and [independent scenario-arithmetic rerun](reproducibility/Week12_Scenario_Arithmetic_Test_Report_2026-11-21.json).
+- Reproducible validation scripts: [validation reproduction](evidence/reproduce_validation.py), [end-to-end data checks](evidence/week12_end_to_end_data_checks.py), [independent scenario-arithmetic tests](evidence/week12_scenario_independent_tests.py), and [KPI 2/3 evidence audit](evidence/week12_kpi23_evidence_audit.py).
+- Integrated demonstration recording: [Final DSS Validation Demonstration](demonstration/Final_DSS_Validation_Demonstration.mp4).
 
-Preserve the previous submission in Git history or an identifiable release/archive. The original synthetic dataset must not be overwritten by QA decision records. The README and memo report the **5 / 21 / 2** matrix totals; targeted automated checks passing **28/28** are a separate result and must not be confused with matrix Pass counts.
+Preserve the original submission and its historical evidence. The original matrix and memo document **5 Pass / 21 Partial Pass / 2 Not Tested**; the subsequent evidence-reconciled working documents report **15 Pass / 13 Partial Pass / 0 Not Tested**, pending formal review and signoff. The separate **28/28 targeted automated checks** do not establish that all 28 validation-matrix tests passed. The approved synthetic dataset must not be overwritten by QA decision records.
 
 **Release conclusion:** Suitable for classroom demonstration with disclosed limitations; not validated for live healthcare procurement or clinical operations.
 

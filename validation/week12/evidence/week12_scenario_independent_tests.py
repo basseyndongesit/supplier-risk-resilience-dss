@@ -3,6 +3,7 @@ Run: python week12_scenario_independent_tests.py --repo PATH_TO_REPO
 Uses deterministic test doubles, not trained model artifacts; does not test model accuracy.
 """
 import argparse, json, sys
+from pathlib import Path
 from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
@@ -59,7 +60,7 @@ def main(repo):
     check('Reject nonfinite predictions',lambda:expect_error(lambda:score_scenarios(data,*artifacts([1,float('nan'),2])), 'nonfinite'))
     check('Reject nonfinite direct cost predictions',lambda:expect_error(lambda:score_scenarios(data,*artifacts([1,2,3],[1,float('inf'),2])), 'nonfinite'))
     report={'scope':'Independent deterministic unit tests of Week 11 scenario scoring logic (NOT actual model performance, database reconciliation, or UI)', 'timestamp_utc':datetime.now(timezone.utc).isoformat(),'repository_path':repo,'tests':outcomes,'pass_count':sum(t['status']=='PASS' for t in outcomes),'fail_count':sum(t['status']=='FAIL' for t in outcomes)}
-    with open('/mnt/data/Week12_Scenario_Arithmetic_Test_Report.json','w') as f:json.dump(report,f,indent=2)
+    with open(str(Path(repo).parent / 'validation' / 'week12' / 'reproducibility' / 'Week12_Scenario_Arithmetic_Test_Report.json'),'w') as f:json.dump(report,f,indent=2)
     for o in outcomes:print(o['status'],o['test'],o.get('detail',''))
     print('TOTAL',report['pass_count'],'PASS,',report['fail_count'],'FAIL')
     if report['fail_count']:sys.exit(1)
