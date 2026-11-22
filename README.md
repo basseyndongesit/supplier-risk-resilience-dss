@@ -18,6 +18,24 @@ The following materials accompany the research prototype:
 
 These materials document a research prototype using synthetic data. The application and its predictions are not validated for real-world clinical or procurement decisions.
 
+## Final artifact documentation
+
+The following materials support review, execution, and evaluation
+of the final research prototype:
+
+| Resource | Description |
+| --- | --- |
+| [Reproducibility and Execution Guide](docs/REPRODUCIBILITY.md) | Environment setup, application execution, recovered model-training procedures, and reproducibility limitations. |
+| [Data Dictionary](docs/DATA_DICTIONARY.md) | Synthetic database tables, columns, relationships, and analytical definitions. |
+| [Data and Model Sharing](docs/DATA_SHARING.md) | Public synthetic assets, publication authorization, and restricted local data. |
+| [Model Evaluation and Selection](docs/MODEL_EVALUATION_REPORT.md) | Predictive evaluation, model-selection rationale, and limitations. |
+| [Week 12 Validation Evidence](validation/week12/) | Functional validation materials, evidence, and supporting documentation. |
+| [Recovered Model Training Materials](model_training_reconstruction/) | KPI 1 training recovery and reconstructed KPI 2/3 procedures. |
+| [Recovered Training Datasets](w10_2a_recovery/) | Chronological datasets and partition manifest. |
+
+The recovered training materials are provided for reproducibility
+and do not replace the frozen models used by the application.
+
 ## Purpose and intended use
 
 This three-screen Streamlit application helps a supply or inventory manager monitor supplier purchase-order risk, review retrospective shortage scenarios, examine predictive KPI estimates, and record human decisions. It is an academic research prototype based on synthetic healthcare procurement data, not a clinically or operationally validated decision system. Model predictions and what-if changes are not causal effects.

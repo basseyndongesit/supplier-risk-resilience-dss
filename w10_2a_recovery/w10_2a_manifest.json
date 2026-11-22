@@ -1,0 +1,126 @@
+{
+  "version": "W10.2A-1.0",
+  "status": "PASS",
+  "dataset_semantics": "Synthetic retrospective 3/5/7-day scenario-surrogate targets; not realized future outcomes",
+  "source_db_sha256": "0c2bb19febb7f2a4ad9d2ab6a642450b1861021a283523eda44c5fec8e4f6573",
+  "cut_dates": {
+    "train_end_inclusive": "2026-01-01",
+    "validation_end_inclusive": "2026-05-21"
+  },
+  "partition_policy": "Chronological review windows; embargo every PO appearing in more than one window; all reviews/scenarios of retained POs in exactly one partition",
+  "input_feature_allowlists": {
+    "kpi2_shortage": [
+      "Order_Quantity",
+      "Planned_Lead_Days",
+      "Days_To_Promise",
+      "Supplier_Type",
+      "Item_Category",
+      "Item_Criticality",
+      "Review_Month",
+      "Delay_Scenario_Days",
+      "Available_Inventory_at_review",
+      "Safety_Stock_Level_at_review",
+      "Demand_SMA_30d",
+      "Supplier_Completed_90d",
+      "Supplier_Late_Rate_90d",
+      "Supplier_History_Missing"
+    ],
+    "kpi3_emergency_premium": [
+      "Order_Quantity",
+      "Planned_Lead_Days",
+      "Days_To_Promise",
+      "Supplier_Type",
+      "Item_Category",
+      "Item_Criticality",
+      "Review_Month",
+      "Delay_Scenario_Days",
+      "Available_Inventory_at_review",
+      "Safety_Stock_Level_at_review",
+      "Demand_SMA_30d",
+      "Supplier_Completed_90d",
+      "Supplier_Late_Rate_90d",
+      "Supplier_History_Missing",
+      "Normal_Unit_Cost",
+      "Emergency_Unit_Cost",
+      "Unit_Cost_Premium"
+    ]
+  },
+  "target_columns": {
+    "kpi2_shortage": "Incremental_Shortage_Units",
+    "kpi3_emergency_premium": "Estimated_Emergency_Procurement_Cost"
+  },
+  "identifier_columns_not_for_training": [
+    "PO_ID",
+    "Review_Date",
+    "partition"
+  ],
+  "explicit_exclusions": [
+    "Actual_Delivery_Date",
+    "Baseline_Unmet_Demand_Units",
+    "Delayed_Unmet_Demand_Units",
+    "Management_Review_Flag",
+    "Priority_Reason",
+    "Projected_Stockout_Days",
+    "Delayed_Stockout_Days",
+    "Incremental_Stockout_Days",
+    "Predicted_Late_Probability",
+    "Other_Open_PO_Quantity_at_review (deferred pending point-in-time implementation)"
+  ],
+  "row_accounting": {
+    "input_rows": 146766,
+    "embargoed_rows": 3363,
+    "embargoed_pos": 450,
+    "retained_rows": 143403
+  },
+  "partition_counts": {
+    "train": {
+      "rows": 87045,
+      "unique_pos": 16285,
+      "po_review_groups": 29015,
+      "review_min": "2024-11-07",
+      "review_max": "2026-01-01",
+      "shortage_positive": 30842,
+      "cost_positive": 30803
+    },
+    "validation": {
+      "rows": 27198,
+      "unique_pos": 5147,
+      "po_review_groups": 9066,
+      "review_min": "2026-01-08",
+      "review_max": "2026-05-21",
+      "shortage_positive": 6187,
+      "cost_positive": 6176
+    },
+    "test": {
+      "rows": 29160,
+      "unique_pos": 5392,
+      "po_review_groups": 9720,
+      "review_min": "2026-05-28",
+      "review_max": "2026-10-09",
+      "shortage_positive": 6878,
+      "cost_positive": 6862
+    }
+  },
+  "files": {
+    "train": {
+      "file": "train.csv",
+      "sha256": "6999f1e58a434a874d1a5f078415d7af2aa3a843f93ef8cabb0e123ab8eb00f8"
+    },
+    "validation": {
+      "file": "validation.csv",
+      "sha256": "437f39ee48abcb9e4d383d13803cdf81c304c7944e24b3c1b8959e89125c74c5"
+    },
+    "test": {
+      "file": "test.csv",
+      "sha256": "0790c669064d5cc1f3e7b2a3c918618219eb5b491ae5ff6a7500f9997a34c0d8"
+    }
+  },
+  "limitations": [
+    "Review-date end-of-day inventory and demand may not be available before an earlier same-day operational decision; interpret prediction time as after day close.",
+    "Simulation targets may depend on future synthetic assumptions unavailable at review date; trained models emulate simulator outputs, not observed outcomes.",
+    "Supplier history uses deliveries known by end of review date; excludes deliveries after review.",
+    "Cost model must be benchmarked against the known shortage-times-premium formula; no simulated shortage feature allowed.",
+    "Full independent feature and target lineage review required during W10.2B before model approval."
+  ],
+  "source_db_unchanged": true
+}

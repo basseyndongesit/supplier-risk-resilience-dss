@@ -1,104 +1,118 @@
-# Public Data and Model Sharing
+﻿# Data and Model Sharing
 
-## Authorization
+## Project status
+
+The Supplier Risk & Resilience Decision Support System is an
+academic research prototype based on synthetic healthcare
+procurement data.
+
+The reorganized three-screen application is maintained on the
+repository's main branch:
+
+https://github.com/basseyndongesit/supplier-risk-resilience-dss
+
+The project is not validated for real-world clinical or
+procurement decisions.
+
+## Publication authorization
 
 The project owner confirmed on October 27, 2026, that public
 publication of the synthetic project database and three trained
 predictive models is permitted.
 
-## Included research assets
-
-- Synthetic SQLite procurement database
-- Three frozen predictive models
-- Supporting validation and explainability evidence
-- Streamlit application source code
-- Academic progress report
-
-## Restrictions
-
-The repository must not contain real patient information,
+This authorization does not extend to real patient information,
 personal decision records, credentials, or confidential data.
 
-The local decision database, decision_records_local.db,
-is excluded from publication.
+## Current application assets
 
-The application may create a new local decision database
-during use. Such records must not be committed to GitHub.
+The main repository contains:
 
+- app/app_3screen_week12_filters.py
+- src/
+- data/supplier_risk.db
+- data/validation.csv
+- models/frozen/random_forest.joblib
+- models/frozen/kpi2_shortage_validation_selected.joblib
+- models/frozen/kpi3_emergency_premium_validation_selected.joblib
+- models/frozen/model_lock_manifest.json
+- validation/week12/
 
-## Accessing the shared release assets
+The frozen models and approved synthetic database must remain
+unchanged unless a separately documented revision is authorized.
 
-Historical Week 11 release branch:
-https://github.com/basseyndongesit/supplier-risk-resilience-dss/tree/week11-model-validation
+## Recovered research materials
 
-Install Git and Git LFS, then run:
+The final artifact package also includes:
 
-    git lfs install
-    git clone --branch week11-model-validation https://github.com/basseyndongesit/supplier-risk-resilience-dss.git
+- model_training_reconstruction/
+- w10_2a_recovery/
+- docs/REPRODUCIBILITY.md
+- docs/DATA_DICTIONARY.md
+
+These materials support reconstruction of historical training
+and validation procedures.
+
+The reconstructed procedures do not replace the frozen models
+used by the application.
+
+## Access instructions
+
+Install Git and Git LFS.
+
+Clone the current repository:
+
+    git clone https://github.com/basseyndongesit/supplier-risk-resilience-dss.git
     cd supplier-risk-resilience-dss
+    git lfs install
     git lfs pull
 
-Required assets (retain their relative paths):
+Install the Python dependencies listed in requirements.txt.
 
-- supplier_risk_output/supplier_risk.db
-- predictive_model_output/random_forest.joblib
-- w10_2b_model_output/kpi2_shortage_validation_selected.joblib
-- w10_2b_model_output/kpi3_emergency_premium_validation_selected.joblib
-- predictive_model_lock/model_lock_manifest.json
-- w10_2a_dataset_output/validation.csv
-
-The four database/model assets use Git LFS. Remote download
-availability was verified on November 1, 2026.
-
-For Python dependencies and application startup, follow README.md.
-The historical Week 11 Streamlit entry point is app_w11.py.
-
-The local decision_records_local.db must never be published.
-The independent final-test partition is not required to run the
-application and is not included in these access instructions.
-The revised KPI 2 and KPI 3 methods have not been evaluated on
-the independent final-test partition.
-
-## Reorganized three-screen release (work in progress)
-
-The local `repository-reorganization` working branch contains the reorganized
-three-screen application and supporting assets. These changes are
-being reviewed locally and have not yet been committed or published
-as a new release.
-
-The intended repository-relative paths are:
-
-- `app/app_3screen_week12_filters.py` — active Streamlit entry point
-- `src/` — supporting Python modules
-- `data/supplier_risk.db` — approved synthetic SQLite database
-- `data/validation.csv` — reference validation data
-- `models/frozen/random_forest.joblib` — KPI 1 classifier
-- `models/frozen/kpi2_shortage_validation_selected.joblib` — KPI 2 regressor
-- `models/frozen/kpi3_emergency_premium_validation_selected.joblib` — KPI 3 regressor
-- `models/frozen/model_lock_manifest.json` — frozen-model metadata
-- `validation/week12/` — validation documents and evidence
-
-After the reorganized release is published, users should clone the
-designated release branch, install Git LFS, retrieve the LFS assets,
-install dependencies from `requirements.txt`, and launch the
-application from the repository root using:
+Launch the current application:
 
     python -m streamlit run app/app_3screen_week12_filters.py
 
-The historical Week 11 instructions above remain available for
-reproducing that earlier release. The approved synthetic database,
-frozen models, and historical validation evidence must remain
-unchanged.
+See README.md and docs/REPRODUCIBILITY.md for detailed instructions.
+
+## Restricted and local-only data
+
+Do not publish:
+
+- Real patient or personal information
+- Confidential supplier or procurement records
+- Credentials, tokens, or application secrets
+- Local decision records
+- decision_records_local.db or its associated files
+
+The application may create a local decision database during
+runtime. Those records must not be committed to GitHub.
+
+The synthetic source database and recovered training datasets
+are research artifacts, not operational clinical records.
+
+## Historical release
+
+The earlier Week 11 release remains available for provenance:
+
+https://github.com/basseyndongesit/supplier-risk-resilience-dss/tree/week11-model-validation
+
+Its historical application entry point is app_w11.py.
+
+Historical testing results must not be presented as independent
+verification of the reorganized three-screen application.
+
 ## Research limitations
 
-The data are synthetic. The predictive models have not been
-validated for real-world clinical procurement decisions.
-
-Predictions and interactive what-if comparisons do not
-establish causal effects.
+- The data and outcomes are synthetic.
+- Model predictions do not establish causal effects.
+- Reproduced validation metrics are not independent-test results.
+- The revised KPI 2 and KPI 3 methods have not been evaluated on
+  the independent final-test partition.
+- Additional validation would be necessary before operational use.
 
 ## Publication
 
-GitHub repository visibility: PUBLIC.
+Repository visibility: PUBLIC.
 
-Public access must be verified after the initial push.
+The repository's remote accessibility and required Git LFS
+assets should be verified as part of the final submission.

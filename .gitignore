@@ -24,3 +24,9 @@ decision_records_local.db*
 *.bak
 ~$*
 .venv/
+
+# Additional local Python environment
+.venv-t11/
+
+# Locally generated KPI 1 reproduction outputs
+model_training_reconstruction/kpi1_reproduction*/

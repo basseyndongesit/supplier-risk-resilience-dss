@@ -1,0 +1,84 @@
+{
+  "version": "2A.1",
+  "status": "PASS_WITH_LIMITATIONS",
+  "purpose": "Leakage-conscious split feasibility; no model trained",
+  "cutoffs": {
+    "train_end": "2025-12-31",
+    "validation_end": "2026-05-31",
+    "test_end": "2026-09-30",
+    "test_label_as_of": "2026-10-09"
+  },
+  "design": {
+    "group_assignment": "First review period determines exclusive PO partition",
+    "train_label_maturity": "Actual delivery observed by train_end",
+    "validation_label_maturity": "Actual delivery observed by validation_end",
+    "test_label_maturity": "Actual delivery observed by outcome_as_of",
+    "excluded_future_labels": "Never treat unresolved or future-delivered orders as on-time",
+    "note": "Validation labels can be used for selection only after validation cutoff; test labels reserved for final scoring"
+  },
+  "checks": {
+    "source_audit_passed": true,
+    "source_db_matches_approved_audit": true,
+    "candidate_row_count_matches_audit": true,
+    "no_po_overlap_across_partitions": true,
+    "all_labels_binary": true,
+    "no_outcome_date_in_model_outputs": true,
+    "no_outcome_status_in_model_outputs": true,
+    "all_partitions_have_rows": true,
+    "all_partitions_have_both_classes": true,
+    "source_db_unchanged": true,
+    "candidate_csv_unchanged": true
+  },
+  "partition_summary": {
+    "train": {
+      "rows": 28328,
+      "unique_pos": 15915,
+      "on_time_rows": 21529,
+      "late_rows": 6799,
+      "late_rate": 0.24001,
+      "first_review": "2024-11-07",
+      "last_review": "2025-12-25",
+      "missing_supplier_history": 5
+    },
+    "validation": {
+      "rows": 9751,
+      "unique_pos": 5496,
+      "on_time_rows": 7476,
+      "late_rows": 2275,
+      "late_rate": 0.233309,
+      "first_review": "2026-01-01",
+      "last_review": "2026-05-28",
+      "missing_supplier_history": 0
+    },
+    "test": {
+      "rows": 7744,
+      "unique_pos": 4478,
+      "on_time_rows": 6122,
+      "late_rows": 1622,
+      "late_rate": 0.209452,
+      "first_review": "2026-06-04",
+      "last_review": "2026-09-24",
+      "missing_supplier_history": 4
+    }
+  },
+  "excluded_rows": {
+    "train_outcome_not_known_by_cutoff": 489,
+    "po_crosses_partition_boundary": 536,
+    "validation_outcome_not_known_by_cutoff": 587,
+    "test_unresolved_outcome": 83,
+    "review_after_test_end": 1404
+  },
+  "source_sha256_before": "0c2bb19febb7f2a4ad9d2ab6a642450b1861021a283523eda44c5fec8e4f6573",
+  "source_sha256_after": "0c2bb19febb7f2a4ad9d2ab6a642450b1861021a283523eda44c5fec8e4f6573",
+  "candidate_sha256_before": "9d9c42d7aa9fb90096f3c49c5d420c5f6c0c4cc07cce1454313646df5a6ffa3e",
+  "candidate_sha256_after": "9d9c42d7aa9fb90096f3c49c5d420c5f6c0c4cc07cce1454313646df5a6ffa3e",
+  "limitations": [
+    "Synthetic data only; no external operational validation.",
+    "Training/validation/test row counts are not independent PO counts.",
+    "First-period PO grouping removes cross-boundary observations and can shift cohort composition.",
+    "Outcome-maturity filtering favors earlier-resolving orders near each cutoff; quantify this selection bias.",
+    "Supplier histories reconstructed from delivery dates, not an independent event ledger.",
+    "Test labels are available only through the declared as-of date; later outcomes remain censored.",
+    "Temporal split feasibility does not demonstrate predictive model quality or uncertainty coverage."
+  ]
+}

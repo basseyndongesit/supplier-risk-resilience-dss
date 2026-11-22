@@ -1,0 +1,97 @@
+{
+  "audit_version": "1.0",
+  "source_database": "C:\\Users\\nbassey1\\supply risk management\\supplier-risk-resilience-dss\\supplier_risk_output\\supplier_risk.db",
+  "source_sha256_before": "0c2bb19febb7f2a4ad9d2ab6a642450b1861021a283523eda44c5fec8e4f6573",
+  "as_of_date": "2026-10-09",
+  "prediction_timing": "weekly management review",
+  "checks": {
+    "sqlite_integrity": true,
+    "foreign_keys": true,
+    "schema_Purchase_Orders": true,
+    "schema_DSS_Assessments": true,
+    "schema_Suppliers": true,
+    "schema_Items": true,
+    "all_review_windows_valid": true,
+    "no_delivered_before_review": true,
+    "three_scenarios_per_review": true,
+    "delivery_dates_valid": true,
+    "observed_labels_exist": true,
+    "both_target_classes_exist": true,
+    "no_future_delivery_used_as_supplier_feature": true,
+    "source_unchanged": true
+  },
+  "counts": {
+    "po_review_pairs": 48922,
+    "unique_pos": 27274,
+    "repeated_pos": 16414,
+    "max_reviews_per_po": 4,
+    "observed_label_rows": 47743,
+    "censored_open_rows": 1179,
+    "observed_on_time_rows": 36403,
+    "observed_late_rows": 11340,
+    "observed_late_rate": 0.237522,
+    "total_purchase_orders": 30575
+  },
+  "by_review_year": {
+    "2024": {
+      "OBSERVED": 3814,
+      "label_1": 791,
+      "label_0": 3023
+    },
+    "2025": {
+      "OBSERVED": 25003,
+      "label_1": 6249,
+      "label_0": 18754
+    },
+    "2026": {
+      "OBSERVED": 18926,
+      "label_0": 14626,
+      "label_1": 4300,
+      "CENSORED_OPEN": 1179
+    }
+  },
+  "feature_missing": {
+    "Supplier_Late_Rate_90d": 9
+  },
+  "numeric_feature_ranges": {
+    "Order_Quantity": {
+      "min": 1,
+      "max": 3767
+    },
+    "Planned_Lead_Days": {
+      "min": 2,
+      "max": 29
+    },
+    "Days_To_Promise": {
+      "min": 1,
+      "max": 27
+    },
+    "Supplier_Completed_90d": {
+      "min": 0,
+      "max": 111
+    },
+    "Supplier_Late_90d": {
+      "min": 0,
+      "max": 58
+    },
+    "Supplier_Late_Rate_90d": {
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "warnings": [
+    "9 reviews have no 90-day completed supplier orders; retain missingness.",
+    "Repeated PO-review observations exist; do not randomly split rows."
+  ],
+  "limitations": [
+    "Point-in-time supplier counts reconstructed from delivery dates, not independent event ledger.",
+    "Historical open eligibility is checked against recorded delivery dates; receipt attribution remains unverified.",
+    "Unresolved deliveries as of the reference date are censored, never labeled on time.",
+    "Repeated PO-review observations require grouped, chronological, outcome-aware splits.",
+    "Synthetic outcomes are not externally validated healthcare delivery data.",
+    "No train/validation/test split or model was created."
+  ],
+  "invalid_counts": {},
+  "source_sha256_after": "0c2bb19febb7f2a4ad9d2ab6a642450b1861021a283523eda44c5fec8e4f6573",
+  "audit_status": "PASS_WITH_LIMITATIONS"
+}

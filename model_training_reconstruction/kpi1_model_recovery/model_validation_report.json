@@ -1,0 +1,107 @@
+{
+  "version": "2B.1",
+  "status": "VALIDATION_COMPLETE_NOT_FINAL_MODEL_APPROVAL",
+  "scope": "Train and validation only; test CSV never accessed",
+  "train_rows": 28328,
+  "validation_rows": 9751,
+  "train_unique_pos": 15915,
+  "validation_unique_pos": 5496,
+  "train_late_rate": 0.240009884213499,
+  "validation_late_rate": 0.23330940416367552,
+  "po_weighted_baseline_late_rate": 0.23053722902921772,
+  "model_features": [
+    "Order_Quantity",
+    "Planned_Lead_Days",
+    "Days_To_Promise",
+    "Supplier_Completed_90d",
+    "Supplier_Late_Rate_90d",
+    "Supplier_History_Missing",
+    "Supplier_Type",
+    "Item_Category",
+    "Review_Month"
+  ],
+  "excluded_from_features": [
+    "PO_ID",
+    "Review_Date",
+    "Supplier_ID",
+    "Item_ID",
+    "Location_ID",
+    "Supplier_Late_90d",
+    "Actual_Delivery_Date",
+    "PO_Status",
+    "Management_Review_Flag",
+    "Priority_Reason",
+    "Predicted_Late_Probability"
+  ],
+  "sample_weighting": "inverse observations per PO; mean normalized to one",
+  "threshold": "0.5 for descriptive classification metrics only; not optimized",
+  "metrics": {
+    "historical_baseline": {
+      "roc_auc": 0.5,
+      "pr_auc_average_precision": 0.23330940416367552,
+      "brier_score": 0.17888381104744233,
+      "log_loss": 0.543265914782996,
+      "precision_at_0_5": 0.0,
+      "recall_at_0_5": 0.0,
+      "f1_at_0_5": 0.0,
+      "confusion_at_0_5": {
+        "tn": 7476,
+        "fp": 0,
+        "fn": 2275,
+        "tp": 0
+      },
+      "mean_predicted_probability": 0.23053722902921772
+    },
+    "logistic_regression": {
+      "roc_auc": 0.6078738703778832,
+      "pr_auc_average_precision": 0.31261090126357227,
+      "brier_score": 0.1744377224024561,
+      "log_loss": 0.5306421071578167,
+      "precision_at_0_5": 0.48314606741573035,
+      "recall_at_0_5": 0.018901098901098902,
+      "f1_at_0_5": 0.03637901861252115,
+      "confusion_at_0_5": {
+        "tn": 7430,
+        "fp": 46,
+        "fn": 2232,
+        "tp": 43
+      },
+      "mean_predicted_probability": 0.23783049740033568
+    },
+    "random_forest": {
+      "roc_auc": 0.6200909577314071,
+      "pr_auc_average_precision": 0.3299528473837363,
+      "brier_score": 0.17273145256579078,
+      "log_loss": 0.5259449724477395,
+      "precision_at_0_5": 0.5405405405405406,
+      "recall_at_0_5": 0.026373626373626374,
+      "f1_at_0_5": 0.050293378038558254,
+      "confusion_at_0_5": {
+        "tn": 7425,
+        "fp": 51,
+        "fn": 2215,
+        "tp": 60
+      },
+      "mean_predicted_probability": 0.24015188759355266
+    }
+  },
+  "input_sha256_before": {
+    "train_po_review.csv": "8266e0cad5be89330bbfab4688025eb529e9a9e59ef859a540f28c8d255b1cea",
+    "validation_po_review.csv": "2ef079930ef81f023c28926370469f84222e77867c60526abdd12ee04ae3af15",
+    "chronological_split_report.json": "bf90e55a3325c8297d9e93f7cfd6a76aa18f667e0e5eb0d5ecd8a7ede3b74bfb"
+  },
+  "limitations": [
+    "Synthetic data only",
+    "2A cutoff outcome-maturity selection bias not yet quantified",
+    "Multiple reviews per PO: row-level validation metrics are correlated",
+    "No probability calibration or confidence intervals established",
+    "No test evaluation; model selection and test lock remain pending",
+    "Supplier history provenance not independently verified"
+  ],
+  "input_sha256_after": {
+    "train_po_review.csv": "8266e0cad5be89330bbfab4688025eb529e9a9e59ef859a540f28c8d255b1cea",
+    "validation_po_review.csv": "2ef079930ef81f023c28926370469f84222e77867c60526abdd12ee04ae3af15",
+    "chronological_split_report.json": "bf90e55a3325c8297d9e93f7cfd6a76aa18f667e0e5eb0d5ecd8a7ede3b74bfb"
+  },
+  "inputs_unchanged": true
+}
