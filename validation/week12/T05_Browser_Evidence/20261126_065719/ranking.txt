@@ -1,0 +1,97 @@
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Technical analysis section
+
+Scenario Comparison
+
+Predictive Ranking
+
+Interactive What-If
+
+Model Evidence
+
+Predictive Late-Delivery Risk Ranking
+
+Frozen 250-tree random forest. Scores estimate late delivery relative to the promised date, conditional on the PO being open at the selected historical review. Rankings are not MR-01/MR-02 flags.
+
+Experimental model scores are uncalibrated; percentages are not validated event probabilities. Management review is a separate deterministic MR-01/MR-02 flag. Score changes are not causal effects.
+
+Eligible POs ranked
+
+453
+
+Highest model score (uncalibrated)
+
+55.1%
+
+Median model score (uncalibrated)
+
+23.6%
+
+Assumed delivery delays
+Additional shortage units by delivery delay
+3
+5
+7
+Assumed delay (days)
+0
+100
+200
+300
+400
+500
+600
+700
+Additional unmet demand (units)
+
+Premium is the additional emergency unit-price cost, not total purchasing spend. All scenarios are retrospective what-if estimates.
+
+ARIA:
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Technical analysis section":
+    - radio "Scenario Comparison"
+    - paragraph: Scenario Comparison
+    - radio "Predictive Ranking" [checked]
+    - paragraph: Predictive Ranking
+    - radio "Interactive What-If"
+    - paragraph: Interactive What-If
+    - radio "Model Evidence"
+    - paragraph: Model Evidence
+  - heading "Predictive Late-Delivery Risk Ranking" [level=3]:
+    - text: Predictive Late-Delivery Risk Ranking
+    - link "Link to heading":
+      - /url: "#predictive-late-delivery-risk-ranking"
+  - paragraph: Frozen 250-tree random forest. Scores estimate late delivery relative to the promised date, conditional on the PO being open at the selected historical review. Rankings are not MR-01/MR-02 flags.
+  - status:
+    - paragraph: Experimental model scores are uncalibrated; percentages are not validated event probabilities. Management review is a separate deterministic MR-01/MR-02 flag. Score changes are not causal effects.
+  - paragraph: Eligible POs ranked
+  - paragraph: "453"
+  - paragraph: Highest model score (uncalibrated)
+  - paragraph: 55.1%
+  - paragraph: Median model score (uncalibrated)
+  - paragraph: 23.6%
+  - heading "Assumed delivery delays" [level=4]:
+    - text: Assumed delivery delays
+    - link "Link to heading":
+      - /url: "#assumed-delivery-delays"
+  - button "Show/hide columns"
+  - button "Download as CSV"
+  - button "Search"
+  - button "Fullscreen"
+  - heading "Additional shortage units by delivery delay" [level=4]:
+    - text: Additional shortage units by delivery delay
+    - link "Link to heading":
+      - /url: "#additional-shortage-units-by-delivery-delay"
+  - button "Show data"
+  - button "Download as PNG"
+  - button "Copy Vega-Lite spec"
+  - button "Fullscreen"
+  - img: 3 5 7 Assumed delay (days) 0 100 200 300 400 500 600 700 Additional unmet demand (units)
+  - paragraph: Premium is the additional emergency unit-price cost, not total purchasing spend. All scenarios are retrospective what-if estimates.

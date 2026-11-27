@@ -1,5 +1,78 @@
 # Supplier Risk & Resilience Decision Support System
 
+
+## Final research report and validation status
+
+**Validation checkpoint: November 27, 2026**
+
+| Validation status | Count |
+| --- | ---: |
+| Pass | 26 |
+| Partial pass | 2 |
+| Not tested | 0 |
+| Reported pass rate | 92.9% |
+
+### Final deliverables
+
+- [Final Research Report](docs/Supplier_DSS_Final_Report_2026-11-27.docx)
+- [Reconciled Validation Matrix](validation/week12/Supplier_DSS_Validation_Matrix_2026-11-27.xlsx)
+- [Validation Memo](validation/week12/Supplier_DSS_Validation_Memo_2026-11-27.docx)
+- [Week 12 Validation Evidence](validation/week12/)
+- [Week 12 Demonstration Materials](validation/week12/demonstration/)
+
+The reconciled status reflects the original 28-test acceptance
+criteria and subsequent evidence reviews. The external participant
+passes for T03, T15 and T18 are project-owner reported; original
+participant scoring and observation records remain to be attached.
+
+### Outstanding validation limitations
+
+| Test | Limitation | Future corrective action |
+| --- | --- | --- |
+| T08 | Valid historical and boundary calculations passed, but six invalid low-level simulator inputs were not explicitly rejected. | Add input guards, independently verify scenario arithmetic, and regression-test valid outputs in an isolated environment. |
+| T23 | Earlier independent structural validation reported no failed checks, but some applicable rules and data-quality coverage remain unevaluated. | Extend independent range, missingness, structural and cross-variable validation coverage. |
+
+Following faculty guidance on November 27, 2026, these tests remain
+partial passes. The existing synthetic database and frozen models
+are retained to avoid unintended downstream consequences.
+Any subsequent remediation should be documented separately.
+
+### Authenticated held-out predictive evaluation
+
+On November 26, 2026, the original regression held-out dataset
+and frozen model artifacts were authenticated using SHA-256 hashes.
+The evaluation used 29,160 scenario rows, representing 9,720
+PO-review groups and 5,392 distinct purchase orders.
+
+| Metric | KPI 2: Incremental shortage | KPI 3: Emergency premium |
+| --- | ---: | ---: |
+| Zero baseline MAE | 7.7370 | 93.2906 |
+| Original model MAE | 1.6366 | 38.0622 |
+| Revised method MAE | 1.6381 | 19.3527 |
+| Revised scenario-order violations | 0 | 0 |
+
+KPI 2 uses cumulative-maximum correction of frozen random forest
+predictions. KPI 3 uses corrected predicted shortage multiplied by
+the nonnegative unit-cost premium.
+
+The correction slightly increases KPI 2 MAE while eliminating
+scenario-order violations. The revised chained KPI 3 method reduces
+MAE by approximately 49.2% relative to the direct model.
+
+The original held-out partition was evaluated without retraining
+or tuning. Related historical evaluation evidence was previously
+examined; this is not a newly collected, untouched prospective test.
+
+KPI 1 retains its frozen, uncalibrated classifier. Its artifact
+integrity was verified, but this regression evaluation did not
+independently rescore the classifier.
+
+See [Authenticated Predictive Evaluation Evidence](validation/week12/Predictive_Final_Evidence/).
+
+All predictive results remain limited to synthetic data and
+simulated outcomes. They do not establish operational effectiveness,
+calibrated probabilities, causal effects or real-world savings.
+
 ## Evaluation Report
 
 **[Week 11 Evaluation Report ? Model Validation and Application Testing](docs/WEEK_11_EVALUATION_REPORT.md)**
@@ -50,7 +123,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/app_3screen_week12_filters.py
 ```
 
-Python 3.13 was used in the project's local testing. The reorganized three-screen application has been launched and interactively checked using the approved synthetic database and frozen model artifacts. A fresh-clone installation and independent clean-environment verification of this reorganized version have not yet been completed.
+Python 3.13 was used in the project's local testing. The reorganized three-screen application has been launched and interactively checked using the approved synthetic database and frozen model artifacts. A fresh-clone installation and three-screen navigation check were documented during Week 12 validation (T27). The subsequent predictive-ranking wording revision was tested locally.
 
 The earlier nine-screen release passed a separate clean-environment installation and runtime test. That historical result should not be treated as verification of the reorganized application.
 
@@ -80,7 +153,7 @@ The current application presents three complementary indicators:
 
 These are **development-validation results**, not new independent final-test results.
 
-The earlier release reported independent-test results of ROC-AUC 0.608 for KPI 1, MAE 1.6366 units for KPI 2, and MAE 38.06 currency units for the direct KPI 3 model. It also reported MAE 19.33 currency units for a separate chained KPI 3 estimate. Those historical results do not constitute independent-test evaluation of the current revised methods.
+The earlier release reported independent-test results of ROC-AUC 0.608 for KPI 1, MAE 1.6366 units for KPI 2, and MAE 38.06 currency units for the direct KPI 3 model. It also reported MAE 19.33 currency units for a separate chained KPI 3 estimate. Those historical results are distinct from the authenticated held-out evaluation of the revised regression methods completed on November 26, 2026, reported above.
 
 For the evaluation methodology, model-selection rationale, comparison metrics, and limitations, see the **[Consolidated Model Evaluation and Selection Report](docs/MODEL_EVALUATION_REPORT.md)**.
 
@@ -132,7 +205,7 @@ The reorganized three-screen Streamlit application has passed local Python synta
 
 The Week 12 independent scenario arithmetic tests passed **12/12 (0 FAIL)**. The original test report is retained in `validation/week12/evidence/`, with reproducibility rerun reports in `validation/week12/reproducibility/`. These tests verify scenario arithmetic and must not be interpreted as independent predictive-model performance evaluation.
 
-A fresh-clone installation and independent clean-environment verification of the reorganized application have not yet been completed. No independent participant usability study has been completed. The revised KPI 2 and KPI 3 methods have not been evaluated on the independent final-test partition.
+Week 12 validation included fresh-clone execution, automated checks, browser testing, authenticated held-out regression evaluation, and external user evaluation. The reported participant task passes remain subject to attachment of the original scoring and observation records.
 
 ## Data, decisions, and interpretation limitations
 - The database and operational scenarios are synthetic; results should not be used to direct actual clinical procurement without further validation.

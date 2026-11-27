@@ -1,0 +1,18 @@
+{
+  "scope": "development validation only; NOT independent final test",
+  "validation_sha256": "437f39ee48abcb9e4d383d13803cdf81c304c7944e24b3c1b8959e89125c74c5",
+  "sklearn_version": "1.9.1",
+  "rows": 27198,
+  "groups": 9066,
+  "zero_baseline_mae": 102.96325244503272,
+  "chained_corrected_mae": 20.923327716234056,
+  "reported_direct_model_mae": 46.63839766,
+  "reported_chained_corrected_mae": 20.923327716,
+  "chained_ordering_violations": 0,
+  "by_delay_mae": {
+    "3": 13.173194622487568,
+    "5": 19.539044040115623,
+    "7": 30.05774448609898
+  },
+  "independent_test_verified": false
+}

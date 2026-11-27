@@ -1,0 +1,154 @@
+453 options available.
+0 options available.
+3 options available.
+Skip to main content
+
+Existing SQLite database path
+
+Historical review date
+
+Purchase order
+
+Screen
+
+1. Overview & Risk Monitoring
+
+2. Predictive Analytics & What-If Scenarios
+
+3. Management Insights & Decision Records
+
+Deploy
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Technical analysis section
+
+Scenario Comparison
+
+Predictive Ranking
+
+Interactive What-If
+
+Model Evidence
+
+Interactive What-If Prediction
+
+Explore how changes to planning assumptions affect the predicted results for this purchase order.
+
+Choose predictive model
+
+KPI 1: Late-delivery risk
+
+KPI 2: Incremental shortage
+
+KPI 3: Direct emergency premium
+
+keyboard_arrow_right
+
+Model Comparison: Incremental Shortage Scenarios
+
+Explore Hypothetical Changes
+
+Change the assumptions below to compare new predictions with the original purchase order. These are estimates, not guaranteed outcomes.
+
+Order quantity (units)
+
+Safety stock level (units)
+
+Assumed delivery delay (days)
+
+Available inventory (units)
+
+30-day average daily demand (units)
+
+Calculate Scenario
+
+auto_awesome
+Help agents write better apps
+Install the official Streamlit skills so AI coding agents can build and debug your apps.
+Install
+Don't show again
+close
+
+- log: 453 options available. 0 options available. 3 options available.
+- log
+- link "Skip to main content":
+  - /url: "#stMain"
+- region "Sidebar":
+  - textbox "Existing SQLite database path":
+    - /placeholder: ""
+    - text: data/supplier_risk.db
+  - group:
+    - combobox "Historical review date": 2026-10-09
+    - button "Open"
+  - group:
+    - combobox "Purchase order": "4952"
+    - button "Open"
+  - radiogroup "Screen":
+    - radio "1. Overview & Risk Monitoring"
+    - paragraph: 1. Overview & Risk Monitoring
+    - radio "2. Predictive Analytics & What-If Scenarios" [checked]
+    - paragraph: 2. Predictive Analytics & What-If Scenarios
+    - radio "3. Management Insights & Decision Records"
+    - paragraph: 3. Management Insights & Decision Records
+- banner:
+  - button "Deploy"
+  - button "Main menu"
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Technical analysis section":
+    - radio "Scenario Comparison"
+    - paragraph: Scenario Comparison
+    - radio "Predictive Ranking"
+    - paragraph: Predictive Ranking
+    - radio "Interactive What-If" [checked]
+    - paragraph: Interactive What-If
+    - radio "Model Evidence"
+    - paragraph: Model Evidence
+  - heading "Interactive What-If Prediction" [level=3]:
+    - text: Interactive What-If Prediction
+    - link "Link to heading":
+      - /url: "#interactive-what-if-prediction"
+  - paragraph: Explore how changes to planning assumptions affect the predicted results for this purchase order.
+  - radiogroup "Choose predictive model":
+    - 'radio "KPI 1: Late-delivery risk"'
+    - paragraph: "KPI 1: Late-delivery risk"
+    - 'radio "KPI 2: Incremental shortage" [checked]'
+    - paragraph: "KPI 2: Incremental shortage"
+    - 'radio "KPI 3: Direct emergency premium"'
+    - paragraph: "KPI 3: Direct emergency premium"
+  - group:
+    - paragraph: "Model Comparison: Incremental Shortage Scenarios"
+  - separator
+  - heading "Explore Hypothetical Changes" [level=4]:
+    - text: Explore Hypothetical Changes
+    - link "Link to heading":
+      - /url: "#explore-hypothetical-changes"
+  - paragraph: Change the assumptions below to compare new predictions with the original purchase order. These are estimates, not guaranteed outcomes.
+  - spinbutton "Order quantity (units)": "2120"
+  - button "Decrement"
+  - button "Increment"
+  - spinbutton "Safety stock level (units)": "542"
+  - button "Decrement"
+  - button "Increment"
+  - group:
+    - combobox "Assumed delivery delay (days)": "7"
+    - button "Open"
+  - spinbutton "Available inventory (units)": "2"
+  - button "Decrement"
+  - button "Increment"
+  - spinbutton "30-day average daily demand (units)": "93.37"
+  - button "Decrement"
+  - button "Increment"
+  - button "Calculate Scenario":
+    - paragraph: Calculate Scenario
+- status:
+  - text: Help agents write better apps Install the official Streamlit skills so AI coding agents can build and debug your apps.
+  - button "Install"
+  - button "Don't show again"
+  - button "Close"

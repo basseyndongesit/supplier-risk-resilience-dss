@@ -1,0 +1,49 @@
+﻿PO_ID,Review_Date,Expected_Trigger,Baseline_Unmet_Demand,Max_Incremental_Shortage,Expected_Source,Status,Issues,Observed_Trigger,Observed_Flag,Observed_Review_Date,Observed_PO,Observed_MR01,Observed_MR02,Observed_Baseline,Screenshot
+4,2024-12-26,MR-01,5.33333,20.06667,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-26"", exact=True)
+",,,,,,,,; 01_PO4_2024-12-26_failure.png
+154,2024-12-26,MR-01,0,12,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-26"", exact=True)
+",,,,,,,,; 02_PO154_2024-12-26_failure.png
+245,2024-12-26,MR-01,9.8,16.8,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-26"", exact=True)
+",,,,,,,,; 03_PO245_2024-12-26_failure.png
+334,2024-12-26,MR-01,16.5,17.5,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-26"", exact=True)
+",,,,,,,,; 04_PO334_2024-12-26_failure.png
+4494,2024-12-19,MR-02,48.53333,0,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-19"", exact=True)
+",,,,,,,,; 05_PO4494_2024-12-19_failure.png
+4894,2024-11-14,MR-02,16.13333,0,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-11-14"", exact=True)
+",,,,,,,,; 06_PO4894_2024-11-14_failure.png
+4990,2025-03-13,MR-02,80.9,0,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2025-03-13"", exact=True)
+",,,,,,,,; 07_PO4990_2025-03-13_failure.png
+913,2024-11-28,MR-01 and MR-02,21,11.66667,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-11-28"", exact=True)
+",,,,,,,,; 08_PO913_2024-11-28_failure.png
+913,2024-12-05,MR-01 and MR-02,11.73333,10.26667,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-05"", exact=True)
+",,,,,,,,; 09_PO913_2024-12-05_failure.png
+913,2024-12-12,MR-01 and MR-02,1.36667,9.56666,Existing batch evidence,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2024-12-12"", exact=True)
+",,,,,,,,; 10_PO913_2024-12-12_failure.png
+916,2025-02-06,MR-01 and MR-02,4.86667,7.46666,Supplemental read-only SQL,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2025-02-06"", exact=True)
+",,,,,,,,; 11_PO916_2025-02-06_failure.png
+917,2025-03-06,MR-01 and MR-02,1.06667,7.93333,Supplemental read-only SQL,FAIL,"Locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for get_by_role(""option"", name=""2025-03-06"", exact=True)
+",,,,,,,,; 12_PO917_2025-03-06_failure.png

@@ -1,0 +1,379 @@
+﻿
+  build_kpi_dataset_w10_2a.py:12:SEED=84735
+  build_kpi_dataset_w10_2a.py:13:CUT_TRAIN='2026-01-01'
+  build_kpi_dataset_w10_2a.py:14:CUT_VALID='2026-05-21'
+  build_kpi_dataset_w10_2a.py:15:TARGETS=['Incremental_Shortage_Units','Estimated_Emergency_Procurement_Cost']
+  build_kpi_dataset_w10_2a.py:16:COMMON=['Order_Quantity','Planned_Lead_Days','Days_To_Promise','Supplier_Type','Ite
+m_Category','Item_Criticality','Review_Month','Delay_Scenario_Days','Available_Inventory_at_review','Safety_Stock_Le
+vel_at_review','Demand_SMA_30d','Supplier_Completed_90d','Supplier_Late_Rate_90d','Supplier_History_Missing']
+> build_kpi_dataset_w10_2a.py:17:COST=COMMON+['Normal_Unit_Cost','Emergency_Unit_Cost','Unit_Cost_Premium']
+  build_kpi_dataset_w10_2a.py:18:FORBIDDEN=['Actual_Delivery_Date','Baseline_Unmet_Demand_Units','Delayed_Unmet_Dema
+nd_Units','Management_Review_Flag','Priority_Reason','Projected_Stockout_Days','Delayed_Stockout_Days','Incremental_
+Stockout_Days','Predicted_Late_Probability']
+  build_kpi_dataset_w10_2a.py:19:
+  build_kpi_dataset_w10_2a.py:20:def sha(path):
+  build_kpi_dataset_w10_2a.py:21: h=hashlib.sha256()
+  build_kpi_dataset_w10_2a.py:22: with open(path,'rb') as f:
+  build_kpi_dataset_w10_2a.py:41: conn.execute('PRAGMA query_only=ON')
+  build_kpi_dataset_w10_2a.py:42: # Only explicit approved columns: never SELECT * into the feature dataset.
+  build_kpi_dataset_w10_2a.py:43: base=pd.read_sql_query('''SELECT a.PO_ID,a.Review_Date,a.Delay_Scenario_Days,
+  build_kpi_dataset_w10_2a.py:44: a.Incremental_Shortage_Units,a.Estimated_Emergency_Procurement_Cost,
+  build_kpi_dataset_w10_2a.py:45: 
+p.PO_Date,p.Promised_Delivery_Date,p.Actual_Delivery_Date,p.Supplier_ID,p.Item_ID,p.Location_ID,
+> build_kpi_dataset_w10_2a.py:46: p.Order_Quantity,p.Normal_Unit_Cost,p.Emergency_Unit_Cost,
+  build_kpi_dataset_w10_2a.py:47: s.Supplier_Type,i.Item_Category,i.Item_Criticality
+  build_kpi_dataset_w10_2a.py:48: FROM DSS_Assessments a JOIN Purchase_Orders p ON p.PO_ID=a.PO_ID
+  build_kpi_dataset_w10_2a.py:49: JOIN Suppliers s ON s.Supplier_ID=p.Supplier_ID JOIN Items i ON 
+i.Item_ID=p.Item_ID''',conn)
+  build_kpi_dataset_w10_2a.py:50: pos=pd.read_sql_query('''SELECT 
+PO_ID,Supplier_ID,Item_ID,Location_ID,PO_Date,Promised_Delivery_Date,Actual_Delivery_Date,Order_Quantity
+  build_kpi_dataset_w10_2a.py:51: FROM Purchase_Orders''',conn)
+  build_kpi_dataset_w10_2a.py:60: if not trip.map(lambda x:x==(3,5,7)).all():raise RuntimeError('Missing or 
+unexpected scenario triplets')
+  build_kpi_dataset_w10_2a.py:61: if base[TARGETS].isna().any().any() or (base[TARGETS]<0).any().any():raise 
+RuntimeError('Invalid targets')
+  build_kpi_dataset_w10_2a.py:62: 
+base['Days_To_Promise']=(pd.to_datetime(base.Promised_Delivery_Date)-pd.to_datetime(base.Review_Date)).dt.days
+  build_kpi_dataset_w10_2a.py:63: 
+base['Planned_Lead_Days']=(pd.to_datetime(base.Promised_Delivery_Date)-pd.to_datetime(base.PO_Date)).dt.days
+  build_kpi_dataset_w10_2a.py:64: base['Review_Month']=pd.to_datetime(base.Review_Date).dt.month
+> build_kpi_dataset_w10_2a.py:65: 
+base['Unit_Cost_Premium']=(base.Emergency_Unit_Cost-base.Normal_Unit_Cost).round(6)
+  build_kpi_dataset_w10_2a.py:66: if ((base.PO_Date>base.Review_Date)|(base.Days_To_Promise<=0)|(base.Days_To_Promis
+e>28)|((base.Actual_Delivery_Date.notna())&(base.Actual_Delivery_Date<=base.Review_Date))).any():raise 
+RuntimeError('PO review eligibility failed')
+  build_kpi_dataset_w10_2a.py:67: # The actual date is used only for this eligibility audit and supplier 
+*completed* history,
+  build_kpi_dataset_w10_2a.py:68: # then removed from the training dataset.
+  build_kpi_dataset_w10_2a.py:69: 
+base=base.drop(columns=['Actual_Delivery_Date','PO_Date','Promised_Delivery_Date'])
+  build_kpi_dataset_w10_2a.py:70: # Inventory at review date (end-of-day convention).
+  build_kpi_dataset_w10_2a.py:118: if any((data.partition==k).sum()==0 for k in 
+('train','validation','test')):raise RuntimeError('Empty partition')
+  build_kpi_dataset_w10_2a.py:119: if len(data)+len(embargo)!=n0:raise RuntimeError('Row conservation failed')
+  build_kpi_dataset_w10_2a.py:120: if data.duplicated(['PO_ID','Review_Date','Delay_Scenario_Days']).any():raise 
+RuntimeError('Duplicate output keys')
+  build_kpi_dataset_w10_2a.py:121: if any(c in data.columns for c in FORBIDDEN):raise RuntimeError('Forbidden 
+source feature persisted')
+  build_kpi_dataset_w10_2a.py:122: # Identifiers are for grouping/auditing only, not model inputs.
+> build_kpi_dataset_w10_2a.py:123: keep=['PO_ID','Review_Date','partition']+list(dict.fromkeys(COMMON+['Normal_Unit_
+Cost','Emergency_Unit_Cost','Unit_Cost_Premium']+TARGETS))
+  build_kpi_dataset_w10_2a.py:124: 
+data=data[keep].sort_values(['Review_Date','PO_ID','Delay_Scenario_Days']).reset_index(drop=True)
+  build_kpi_dataset_w10_2a.py:125: # Verify no target or identifier is in model input allowlists.
+  build_kpi_dataset_w10_2a.py:126: assert not (set(COMMON)&set(TARGETS+['PO_ID','Review_Date','partition']))
+  build_kpi_dataset_w10_2a.py:127: assert not (set(COST)&set(TARGETS+['PO_ID','Review_Date','partition']))
+  build_kpi_dataset_w10_2a.py:128: files={}
+  evaluate_independent_w10_2c.py:85: assert df['Days_To_Promise'].between(1,28).all()
+  evaluate_independent_w10_2c.py:86: assert 
+df[['Incremental_Shortage_Units','Estimated_Emergency_Procurement_Cost']].notna().all().all()
+  evaluate_independent_w10_2c.py:87: assert 
+(df[['Incremental_Shortage_Units','Estimated_Emergency_Procurement_Cost']]>=0).all().all()
+  evaluate_independent_w10_2c.py:88: assert int((df.Incremental_Shortage_Units>0).sum())==pc['shortage_positive']
+  evaluate_independent_w10_2c.py:89: assert 
+int((df.Estimated_Emergency_Procurement_Cost>0).sum())==pc['cost_positive']
+> evaluate_independent_w10_2c.py:90: assert 
+np.allclose(df.Unit_Cost_Premium,df.Emergency_Unit_Cost-df.Normal_Unit_Cost,atol=1e-5)
+  evaluate_independent_w10_2c.py:91: # Confirm independent partition PO exclusivity without fitting or reading 
+model targets in train/validation.
+  evaluate_independent_w10_2c.py:92: ids=[]
+  evaluate_independent_w10_2c.py:93: for part in ('train','validation'):
+  evaluate_independent_w10_2c.py:94:  id_df=pd.read_csv(root/manifest['files'][part]['file'],usecols=['PO_ID'])
+  evaluate_independent_w10_2c.py:95:  ids.append(set(id_df.PO_ID))
+  test_w10_4b.py:17:sys.modules['predictive_whatif_3c3'].compare_hypothetical=lambda *a:None
+  test_w10_4b.py:18:from w10_4b_whatif import validated_changes, describe_changes, narrative, EDITABLE, score
+  test_w10_4b.py:19:
+  test_w10_4b.py:20:class W104BTests(unittest.TestCase):
+  test_w10_4b.py:21: def setUp(self):
+> test_w10_4b.py:22:  self.base=pd.DataFrame([{'Order_Quantity':100.,'Available_Inventory_at_review':20.,'Safety_Sto
+ck_Level_at_review':10.,'Demand_SMA_30d':4.,'Delay_Scenario_Days':7,'Unit_Cost_Premium':2.,'Normal_Unit_Cost':8.,'Em
+ergency_Unit_Cost':10.}])
+  test_w10_4b.py:23: def test_source_unchanged(self):
+  test_w10_4b.py:24:  new=validated_changes(self.base,{'Order_Quantity':150},EDITABLE['kpi2'])
+  test_w10_4b.py:25:  self.assertEqual(float(self.base.Order_Quantity.iloc[0]),100)
+  test_w10_4b.py:26:  self.assertEqual(float(new.Order_Quantity.iloc[0]),150)
+  test_w10_4b.py:27: def test_unapproved_rejected(self):
+> test_w10_4b.py:28:  with 
+self.assertRaises(ValueError):validated_changes(self.base,{'Normal_Unit_Cost':4},EDITABLE['kpi3'])
+  test_w10_4b.py:29: def test_negative_rejected(self):
+  test_w10_4b.py:30:  with 
+self.assertRaises(ValueError):validated_changes(self.base,{'Demand_SMA_30d':-1},EDITABLE['kpi2'])
+  test_w10_4b.py:31: def test_cost_link(self):
+  test_w10_4b.py:32:  new=validated_changes(self.base,{'Unit_Cost_Premium':5},EDITABLE['kpi3'])
+> test_w10_4b.py:33:  self.assertEqual(float(new.Emergency_Unit_Cost.iloc[0]),13)
+  test_w10_4b.py:34: def test_model_scoring_and_clipping(self):
+  test_w10_4b.py:35:  model=Mock();model.predict.return_value=[-2.]
+  test_w10_4b.py:36:  self.assertEqual(score(model,self.base,['Order_Quantity']),0.)
+  test_w10_4b.py:37: def test_summary_has_all_four_elements(self):
+  test_w10_4b.py:38:  s=narrative('kpi2',['Demand: 4 to 5'],10,12,'units')
+  w10_3b2a_live_features.py:27:    con=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)
+  w10_3b2a_live_features.py:28:    con.execute('PRAGMA query_only=ON')
+  w10_3b2a_live_features.py:29:    try:
+  w10_3b2a_live_features.py:30:        p=pd.read_sql_query('''SELECT 
+p.PO_ID,p.Supplier_ID,p.Item_ID,p.Location_ID,p.PO_Date,
+  w10_3b2a_live_features.py:31:            p.Promised_Delivery_Date,p.Actual_Delivery_Date,p.Order_Quantity,
+> w10_3b2a_live_features.py:32:            
+p.Normal_Unit_Cost,p.Emergency_Unit_Cost,s.Supplier_Type,i.Item_Category,i.Item_Criticality
+  w10_3b2a_live_features.py:33:            FROM Purchase_Orders p JOIN Suppliers s ON p.Supplier_ID=s.Supplier_ID
+  w10_3b2a_live_features.py:34:            JOIN Items i ON p.Item_ID=i.Item_ID WHERE 
+p.PO_ID=?''',con,params=(po_id,))
+  w10_3b2a_live_features.py:35:        if len(p)!=1: raise ValueError('PO not found or duplicated')
+  w10_3b2a_live_features.py:36:        r=p.iloc[0]
+  w10_3b2a_live_features.py:37:        lead=(pd.Timestamp(r.Promised_Delivery_Date)-pd.Timestamp(r.PO_Date)).days
+  w10_3b2a_live_features.py:53:            SUM(CASE WHEN Actual_Delivery_Date > Promised_Delivery_Date THEN 1 ELSE 
+0 END) AS late
+  w10_3b2a_live_features.py:54:            FROM Purchase_Orders WHERE Supplier_ID=? AND Actual_Delivery_Date>? AND 
+Actual_Delivery_Date<=?''',
+  w10_3b2a_live_features.py:55:            
+con,params=(int(r.Supplier_ID),(pd.Timestamp(day)-pd.Timedelta(days=90)).strftime('%Y-%m-%d'),day))
+  w10_3b2a_live_features.py:56:    finally: con.close()
+  w10_3b2a_live_features.py:57:    count=int(history.iloc[0]['completed']); late=int(history.iloc[0]['late'] or 0)
+> w10_3b2a_live_features.py:58:    normal=float(r.Normal_Unit_Cost); emergency=float(r.Emergency_Unit_Cost)
+  w10_3b2a_live_features.py:59:    if not (np.isfinite(normal) and np.isfinite(emergency) and emergency>=normal>=0):
+  w10_3b2a_live_features.py:60:        raise ValueError('Invalid emergency and normal unit costs')
+  w10_3b2a_live_features.py:61:    base={
+  w10_3b2a_live_features.py:62:        'Order_Quantity':float(r.Order_Quantity), 'Planned_Lead_Days':lead,
+  w10_3b2a_live_features.py:63:        'Days_To_Promise':remaining,'Supplier_Type':str(r.Supplier_Type),
+  w10_3b2a_live_features.py:67:        'Safety_Stock_Level_at_review':float(inventory.iloc[0].Safety_Stock_Level),
+  w10_3b2a_live_features.py:68:        'Demand_SMA_30d':float(dem.Demand_Units.mean()),
+  w10_3b2a_live_features.py:69:        'Supplier_Completed_90d':count,
+  w10_3b2a_live_features.py:70:        'Supplier_Late_Rate_90d':float(late/count) if count else np.nan,
+  w10_3b2a_live_features.py:71:        'Supplier_History_Missing':int(count==0),
+> w10_3b2a_live_features.py:72:        'Normal_Unit_Cost':normal,'Emergency_Unit_Cost':emergency,
+  w10_3b2a_live_features.py:73:        'Unit_Cost_Premium':round(emergency-normal,6),
+  w10_3b2a_live_features.py:74:    }
+  w10_3b2a_live_features.py:75:    frames=[]
+  w10_3b2a_live_features.py:76:    for delay in (3,5,7):
+  w10_3b2a_live_features.py:77:        
+frames.append({'PO_ID':int(po_id),'Review_Date':day,**base,'Delay_Scenario_Days':delay})
+  w10_3b3b_live_ui.py:23:    'Item_Category': 'Item category',
+  w10_3b3b_live_ui.py:24:    'Item_Criticality': 'Item criticality',
+  w10_3b3b_live_ui.py:25:    'Supplier_Type': 'Supplier type',
+  w10_3b3b_live_ui.py:26:    'Supplier_History_Missing': 'Missing supplier-history indicator',
+  w10_3b3b_live_ui.py:27:    'Review_Month': 'Review month',
+> w10_3b3b_live_ui.py:28:    'Normal_Unit_Cost': 'Normal unit cost',
+> w10_3b3b_live_ui.py:29:    'Emergency_Unit_Cost': 'Emergency unit cost',
+  w10_3b3b_live_ui.py:30:}
+  w10_3b3b_live_ui.py:31:UNITS = {'kpi1': 'percentage points', 'kpi2': 'shortage units', 'kpi3': 'currency units'}
+  w10_3b3b_live_ui.py:32:NAMES = {'kpi1': 'KPI 1 · Late-delivery score', 'kpi2': 'KPI 2 · Additional shortage',
+  w10_3b3b_live_ui.py:33:         'kpi3': 'KPI 3 · Direct emergency premium'}
+  w10_3b3b_live_ui.py:34:
+  w10_4b_whatif.py:41:  if key=='Delay_Scenario_Days' and int(v) not in (3,5,7): raise ValueError('Delay must be 3, 
+5 or 7 days')
+  w10_4b_whatif.py:42:  if key=='Delay_Scenario_Days':v=int(v)
+  w10_4b_whatif.py:43:  x.loc[x.index[0],key]=v
+  w10_4b_whatif.py:44: if 'Unit_Cost_Premium' in updates:
+  w10_4b_whatif.py:45:  # Cost variables are linked: preserve original normal price and update emergency price.
+> w10_4b_whatif.py:46:  
+x.loc[x.index[0],'Emergency_Unit_Cost']=float(x.iloc[0]['Normal_Unit_Cost'])+float(updates['Unit_Cost_Premium'])
+  w10_4b_whatif.py:47: return x
+  w10_4b_whatif.py:48:
+  w10_4b_whatif.py:49:def score(model, x, cols):
+  w10_4b_whatif.py:50: y=float(np.asarray(model.predict(x[cols]),dtype=float)[0])
+  w10_4b_whatif.py:51: if not np.isfinite(y):raise ValueError('Model produced a nonfinite prediction')
+  w11_whatif.py:42:  if key=='Delay_Scenario_Days' and int(v) not in (3,5,7): raise ValueError('Delay must be 3, 5 
+or 7 days')
+  w11_whatif.py:43:  if key=='Delay_Scenario_Days':v=int(v)
+  w11_whatif.py:44:  x.loc[x.index[0],key]=v
+  w11_whatif.py:45: if 'Unit_Cost_Premium' in updates:
+  w11_whatif.py:46:  # Cost variables are linked: preserve original normal price and update emergency price.
+> w11_whatif.py:47:  
+x.loc[x.index[0],'Emergency_Unit_Cost']=float(x.iloc[0]['Normal_Unit_Cost'])+float(updates['Unit_Cost_Premium'])
+  w11_whatif.py:48: return x
+  w11_whatif.py:49:
+  w11_whatif.py:50:def score(model, x, cols):
+  w11_whatif.py:51: y=float(np.asarray(model.predict(x[cols]),dtype=float)[0])
+  w11_whatif.py:52: if not np.isfinite(y):raise ValueError('Model produced a nonfinite prediction')
+  w11_whatif.py:254:        )
+  w11_whatif.py:255:        for field in feature_updates:
+  w11_whatif.py:256:            changed.loc[index, field] = revised_row.iloc[0][field]
+  w11_whatif.py:257:
+  w11_whatif.py:258:        if "Unit_Cost_Premium" in feature_updates:
+> w11_whatif.py:259:            changed.loc[index, "Emergency_Unit_Cost"] = (
+> w11_whatif.py:260:                revised_row.iloc[0]["Emergency_Unit_Cost"]
+  w11_whatif.py:261:            )
+  w11_whatif.py:262:
+  w11_whatif.py:263:    revised = score_week11_regression_scenarios(changed)
+  w11_whatif.py:264:
+  w11_whatif.py:265:    if scenario_delay is not None:
+  model_training_reconstruction\train_kpi3_reconstructed.py:24:    "Order_Quantity", "Planned_Lead_Days", 
+"Days_To_Promise",
+  model_training_reconstruction\train_kpi3_reconstructed.py:25:    "Review_Month", "Delay_Scenario_Days",
+  model_training_reconstruction\train_kpi3_reconstructed.py:26:    "Available_Inventory_at_review", 
+"Safety_Stock_Level_at_review",
+  model_training_reconstruction\train_kpi3_reconstructed.py:27:    "Demand_SMA_30d", "Supplier_Completed_90d",
+  model_training_reconstruction\train_kpi3_reconstructed.py:28:    "Supplier_Late_Rate_90d", 
+"Supplier_History_Missing",
+> model_training_reconstruction\train_kpi3_reconstructed.py:29:    "Normal_Unit_Cost", "Emergency_Unit_Cost", 
+"Unit_Cost_Premium",
+  model_training_reconstruction\train_kpi3_reconstructed.py:30:]
+  model_training_reconstruction\train_kpi3_reconstructed.py:31:
+  model_training_reconstruction\train_kpi3_reconstructed.py:32:CATEGORICAL = [
+  model_training_reconstruction\train_kpi3_reconstructed.py:33:    "Supplier_Type", "Item_Category", 
+"Item_Criticality"
+  model_training_reconstruction\train_kpi3_reconstructed.py:34:]
+  model_training_reconstruction\train_kpi3_reconstructed.py:38:    "Supplier_Type", "Item_Category", 
+"Item_Criticality",
+  model_training_reconstruction\train_kpi3_reconstructed.py:39:    "Review_Month", "Delay_Scenario_Days",
+  model_training_reconstruction\train_kpi3_reconstructed.py:40:    "Available_Inventory_at_review", 
+"Safety_Stock_Level_at_review",
+  model_training_reconstruction\train_kpi3_reconstructed.py:41:    "Demand_SMA_30d", "Supplier_Completed_90d",
+  model_training_reconstruction\train_kpi3_reconstructed.py:42:    "Supplier_Late_Rate_90d", 
+"Supplier_History_Missing",
+> model_training_reconstruction\train_kpi3_reconstructed.py:43:    "Normal_Unit_Cost", "Emergency_Unit_Cost", 
+"Unit_Cost_Premium",
+  model_training_reconstruction\train_kpi3_reconstructed.py:44:]
+  model_training_reconstruction\train_kpi3_reconstructed.py:45:
+  model_training_reconstruction\train_kpi3_reconstructed.py:46:TARGET = "Estimated_Emergency_Procurement_Cost"
+  model_training_reconstruction\train_kpi3_reconstructed.py:47:EXPECTED_MAE = 46.63839765971776
+  model_training_reconstruction\train_kpi3_reconstructed.py:48:
+  src\build_kpi_dataset_w10_2a.py:12:SEED=84735
+  src\build_kpi_dataset_w10_2a.py:13:CUT_TRAIN='2026-01-01'
+  src\build_kpi_dataset_w10_2a.py:14:CUT_VALID='2026-05-21'
+  src\build_kpi_dataset_w10_2a.py:15:TARGETS=['Incremental_Shortage_Units','Estimated_Emergency_Procurement_Cost']
+  src\build_kpi_dataset_w10_2a.py:16:COMMON=['Order_Quantity','Planned_Lead_Days','Days_To_Promise','Supplier_Type',
+'Item_Category','Item_Criticality','Review_Month','Delay_Scenario_Days','Available_Inventory_at_review','Safety_Stoc
+k_Level_at_review','Demand_SMA_30d','Supplier_Completed_90d','Supplier_Late_Rate_90d','Supplier_History_Missing']
+> src\build_kpi_dataset_w10_2a.py:17:COST=COMMON+['Normal_Unit_Cost','Emergency_Unit_Cost','Unit_Cost_Premium']
+  src\build_kpi_dataset_w10_2a.py:18:FORBIDDEN=['Actual_Delivery_Date','Baseline_Unmet_Demand_Units','Delayed_Unmet_
+Demand_Units','Management_Review_Flag','Priority_Reason','Projected_Stockout_Days','Delayed_Stockout_Days','Incremen
+tal_Stockout_Days','Predicted_Late_Probability']
+  src\build_kpi_dataset_w10_2a.py:19:
+  src\build_kpi_dataset_w10_2a.py:20:def sha(path):
+  src\build_kpi_dataset_w10_2a.py:21: h=hashlib.sha256()
+  src\build_kpi_dataset_w10_2a.py:22: with open(path,'rb') as f:
+  src\build_kpi_dataset_w10_2a.py:41: conn.execute('PRAGMA query_only=ON')
+  src\build_kpi_dataset_w10_2a.py:42: # Only explicit approved columns: never SELECT * into the feature dataset.
+  src\build_kpi_dataset_w10_2a.py:43: base=pd.read_sql_query('''SELECT a.PO_ID,a.Review_Date,a.Delay_Scenario_Days,
+  src\build_kpi_dataset_w10_2a.py:44: a.Incremental_Shortage_Units,a.Estimated_Emergency_Procurement_Cost,
+  src\build_kpi_dataset_w10_2a.py:45: 
+p.PO_Date,p.Promised_Delivery_Date,p.Actual_Delivery_Date,p.Supplier_ID,p.Item_ID,p.Location_ID,
+> src\build_kpi_dataset_w10_2a.py:46: p.Order_Quantity,p.Normal_Unit_Cost,p.Emergency_Unit_Cost,
+  src\build_kpi_dataset_w10_2a.py:47: s.Supplier_Type,i.Item_Category,i.Item_Criticality
+  src\build_kpi_dataset_w10_2a.py:48: FROM DSS_Assessments a JOIN Purchase_Orders p ON p.PO_ID=a.PO_ID
+  src\build_kpi_dataset_w10_2a.py:49: JOIN Suppliers s ON s.Supplier_ID=p.Supplier_ID JOIN Items i ON 
+i.Item_ID=p.Item_ID''',conn)
+  src\build_kpi_dataset_w10_2a.py:50: pos=pd.read_sql_query('''SELECT 
+PO_ID,Supplier_ID,Item_ID,Location_ID,PO_Date,Promised_Delivery_Date,Actual_Delivery_Date,Order_Quantity
+  src\build_kpi_dataset_w10_2a.py:51: FROM Purchase_Orders''',conn)
+  src\build_kpi_dataset_w10_2a.py:60: if not trip.map(lambda x:x==(3,5,7)).all():raise RuntimeError('Missing or 
+unexpected scenario triplets')
+  src\build_kpi_dataset_w10_2a.py:61: if base[TARGETS].isna().any().any() or (base[TARGETS]<0).any().any():raise 
+RuntimeError('Invalid targets')
+  src\build_kpi_dataset_w10_2a.py:62: 
+base['Days_To_Promise']=(pd.to_datetime(base.Promised_Delivery_Date)-pd.to_datetime(base.Review_Date)).dt.days
+  src\build_kpi_dataset_w10_2a.py:63: 
+base['Planned_Lead_Days']=(pd.to_datetime(base.Promised_Delivery_Date)-pd.to_datetime(base.PO_Date)).dt.days
+  src\build_kpi_dataset_w10_2a.py:64: base['Review_Month']=pd.to_datetime(base.Review_Date).dt.month
+> src\build_kpi_dataset_w10_2a.py:65: 
+base['Unit_Cost_Premium']=(base.Emergency_Unit_Cost-base.Normal_Unit_Cost).round(6)
+  src\build_kpi_dataset_w10_2a.py:66: if ((base.PO_Date>base.Review_Date)|(base.Days_To_Promise<=0)|(base.Days_To_Pr
+omise>28)|((base.Actual_Delivery_Date.notna())&(base.Actual_Delivery_Date<=base.Review_Date))).any():raise 
+RuntimeError('PO review eligibility failed')
+  src\build_kpi_dataset_w10_2a.py:67: # The actual date is used only for this eligibility audit and supplier 
+*completed* history,
+  src\build_kpi_dataset_w10_2a.py:68: # then removed from the training dataset.
+  src\build_kpi_dataset_w10_2a.py:69: 
+base=base.drop(columns=['Actual_Delivery_Date','PO_Date','Promised_Delivery_Date'])
+  src\build_kpi_dataset_w10_2a.py:70: # Inventory at review date (end-of-day convention).
+  src\build_kpi_dataset_w10_2a.py:118: if any((data.partition==k).sum()==0 for k in 
+('train','validation','test')):raise RuntimeError('Empty partition')
+  src\build_kpi_dataset_w10_2a.py:119: if len(data)+len(embargo)!=n0:raise RuntimeError('Row conservation failed')
+  src\build_kpi_dataset_w10_2a.py:120: if 
+data.duplicated(['PO_ID','Review_Date','Delay_Scenario_Days']).any():raise RuntimeError('Duplicate output keys')
+  src\build_kpi_dataset_w10_2a.py:121: if any(c in data.columns for c in FORBIDDEN):raise RuntimeError('Forbidden 
+source feature persisted')
+  src\build_kpi_dataset_w10_2a.py:122: # Identifiers are for grouping/auditing only, not model inputs.
+> src\build_kpi_dataset_w10_2a.py:123: keep=['PO_ID','Review_Date','partition']+list(dict.fromkeys(COMMON+['Normal_U
+nit_Cost','Emergency_Unit_Cost','Unit_Cost_Premium']+TARGETS))
+  src\build_kpi_dataset_w10_2a.py:124: 
+data=data[keep].sort_values(['Review_Date','PO_ID','Delay_Scenario_Days']).reset_index(drop=True)
+  src\build_kpi_dataset_w10_2a.py:125: # Verify no target or identifier is in model input allowlists.
+  src\build_kpi_dataset_w10_2a.py:126: assert not (set(COMMON)&set(TARGETS+['PO_ID','Review_Date','partition']))
+  src\build_kpi_dataset_w10_2a.py:127: assert not (set(COST)&set(TARGETS+['PO_ID','Review_Date','partition']))
+  src\build_kpi_dataset_w10_2a.py:128: files={}
+  src\w10_3b2a_live_features.py:27:    con=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)
+  src\w10_3b2a_live_features.py:28:    con.execute('PRAGMA query_only=ON')
+  src\w10_3b2a_live_features.py:29:    try:
+  src\w10_3b2a_live_features.py:30:        p=pd.read_sql_query('''SELECT 
+p.PO_ID,p.Supplier_ID,p.Item_ID,p.Location_ID,p.PO_Date,
+  src\w10_3b2a_live_features.py:31:            p.Promised_Delivery_Date,p.Actual_Delivery_Date,p.Order_Quantity,
+> src\w10_3b2a_live_features.py:32:            
+p.Normal_Unit_Cost,p.Emergency_Unit_Cost,s.Supplier_Type,i.Item_Category,i.Item_Criticality
+  src\w10_3b2a_live_features.py:33:            FROM Purchase_Orders p JOIN Suppliers s ON 
+p.Supplier_ID=s.Supplier_ID
+  src\w10_3b2a_live_features.py:34:            JOIN Items i ON p.Item_ID=i.Item_ID WHERE 
+p.PO_ID=?''',con,params=(po_id,))
+  src\w10_3b2a_live_features.py:35:        if len(p)!=1: raise ValueError('PO not found or duplicated')
+  src\w10_3b2a_live_features.py:36:        r=p.iloc[0]
+  src\w10_3b2a_live_features.py:37:        
+lead=(pd.Timestamp(r.Promised_Delivery_Date)-pd.Timestamp(r.PO_Date)).days
+  src\w10_3b2a_live_features.py:53:            SUM(CASE WHEN Actual_Delivery_Date > Promised_Delivery_Date THEN 1 
+ELSE 0 END) AS late
+  src\w10_3b2a_live_features.py:54:            FROM Purchase_Orders WHERE Supplier_ID=? AND Actual_Delivery_Date>? 
+AND Actual_Delivery_Date<=?''',
+  src\w10_3b2a_live_features.py:55:            
+con,params=(int(r.Supplier_ID),(pd.Timestamp(day)-pd.Timedelta(days=90)).strftime('%Y-%m-%d'),day))
+  src\w10_3b2a_live_features.py:56:    finally: con.close()
+  src\w10_3b2a_live_features.py:57:    count=int(history.iloc[0]['completed']); late=int(history.iloc[0]['late'] or 
+0)
+> src\w10_3b2a_live_features.py:58:    normal=float(r.Normal_Unit_Cost); emergency=float(r.Emergency_Unit_Cost)
+  src\w10_3b2a_live_features.py:59:    if not (np.isfinite(normal) and np.isfinite(emergency) and 
+emergency>=normal>=0):
+  src\w10_3b2a_live_features.py:60:        raise ValueError('Invalid emergency and normal unit costs')
+  src\w10_3b2a_live_features.py:61:    base={
+  src\w10_3b2a_live_features.py:62:        'Order_Quantity':float(r.Order_Quantity), 'Planned_Lead_Days':lead,
+  src\w10_3b2a_live_features.py:63:        'Days_To_Promise':remaining,'Supplier_Type':str(r.Supplier_Type),
+  src\w10_3b2a_live_features.py:67:        
+'Safety_Stock_Level_at_review':float(inventory.iloc[0].Safety_Stock_Level),
+  src\w10_3b2a_live_features.py:68:        'Demand_SMA_30d':float(dem.Demand_Units.mean()),
+  src\w10_3b2a_live_features.py:69:        'Supplier_Completed_90d':count,
+  src\w10_3b2a_live_features.py:70:        'Supplier_Late_Rate_90d':float(late/count) if count else np.nan,
+  src\w10_3b2a_live_features.py:71:        'Supplier_History_Missing':int(count==0),
+> src\w10_3b2a_live_features.py:72:        'Normal_Unit_Cost':normal,'Emergency_Unit_Cost':emergency,
+  src\w10_3b2a_live_features.py:73:        'Unit_Cost_Premium':round(emergency-normal,6),
+  src\w10_3b2a_live_features.py:74:    }
+  src\w10_3b2a_live_features.py:75:    frames=[]
+  src\w10_3b2a_live_features.py:76:    for delay in (3,5,7):
+  src\w10_3b2a_live_features.py:77:        
+frames.append({'PO_ID':int(po_id),'Review_Date':day,**base,'Delay_Scenario_Days':delay})
+  src\w10_3b3b_live_ui.py:23:    'Item_Category': 'Item category',
+  src\w10_3b3b_live_ui.py:24:    'Item_Criticality': 'Item criticality',
+  src\w10_3b3b_live_ui.py:25:    'Supplier_Type': 'Supplier type',
+  src\w10_3b3b_live_ui.py:26:    'Supplier_History_Missing': 'Missing supplier-history indicator',
+  src\w10_3b3b_live_ui.py:27:    'Review_Month': 'Review month',
+> src\w10_3b3b_live_ui.py:28:    'Normal_Unit_Cost': 'Normal unit cost',
+> src\w10_3b3b_live_ui.py:29:    'Emergency_Unit_Cost': 'Emergency unit cost',
+  src\w10_3b3b_live_ui.py:30:}
+  src\w10_3b3b_live_ui.py:31:UNITS = {'kpi1': 'percentage points', 'kpi2': 'shortage units', 'kpi3': 'currency 
+units'}
+  src\w10_3b3b_live_ui.py:32:NAMES = {'kpi1': 'KPI 1 · Late-delivery score', 'kpi2': 'KPI 2 · Additional shortage',
+  src\w10_3b3b_live_ui.py:33:         'kpi3': 'KPI 3 · Direct emergency premium'}
+  src\w10_3b3b_live_ui.py:34:
+  src\w11_whatif.py:42:  if key=='Delay_Scenario_Days' and int(v) not in (3,5,7): raise ValueError('Delay must be 
+3, 5 or 7 days')
+  src\w11_whatif.py:43:  if key=='Delay_Scenario_Days':v=int(v)
+  src\w11_whatif.py:44:  x.loc[x.index[0],key]=v
+  src\w11_whatif.py:45: if 'Unit_Cost_Premium' in updates:
+  src\w11_whatif.py:46:  # Cost variables are linked: preserve original normal price and update emergency price.
+> src\w11_whatif.py:47:  
+x.loc[x.index[0],'Emergency_Unit_Cost']=float(x.iloc[0]['Normal_Unit_Cost'])+float(updates['Unit_Cost_Premium'])
+  src\w11_whatif.py:48: return x
+  src\w11_whatif.py:49:
+  src\w11_whatif.py:50:def score(model, x, cols):
+  src\w11_whatif.py:51: y=float(np.asarray(model.predict(x[cols]),dtype=float)[0])
+  src\w11_whatif.py:52: if not np.isfinite(y):raise ValueError('Model produced a nonfinite prediction')
+  src\w11_whatif.py:254:        )
+  src\w11_whatif.py:255:        for field in feature_updates:
+  src\w11_whatif.py:256:            changed.loc[index, field] = revised_row.iloc[0][field]
+  src\w11_whatif.py:257:
+  src\w11_whatif.py:258:        if "Unit_Cost_Premium" in feature_updates:
+> src\w11_whatif.py:259:            changed.loc[index, "Emergency_Unit_Cost"] = (
+> src\w11_whatif.py:260:                revised_row.iloc[0]["Emergency_Unit_Cost"]
+  src\w11_whatif.py:261:            )
+  src\w11_whatif.py:262:
+  src\w11_whatif.py:263:    revised = score_week11_regression_scenarios(changed)
+  src\w11_whatif.py:264:
+  src\w11_whatif.py:265:    if scenario_delay is not None:
+
+

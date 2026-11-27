@@ -1,0 +1,14 @@
+{
+  "test": "T02",
+  "timestamp_utc": "2026-11-26T12:47:53.690308+00:00",
+  "url": "http://localhost:8502",
+  "database": "C:\\Users\\nbassey1\\supply risk management\\supplier-risk-resilience-dss\\supplier_risk_output\\supplier_risk.db",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "not_run": 0,
+  "unique_po_count": 10,
+  "planned_unique_po_count": 10,
+  "status": "PASS",
+  "scope": "Stored synthetic assessments and live browser; not independent shortage simulation or operational validation"
+}

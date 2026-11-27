@@ -215,10 +215,11 @@ if screen.startswith('2.') and section == 'Predictive Ranking':
     except (OSError,ValueError,KeyError,TypeError,sqlite3.Error) as exc:
         st.error(f'Predictive ranking unavailable: {exc}')
         st.stop()
+    st.info('Experimental model scores are uncalibrated; percentages are not validated event probabilities. Management review is a separate deterministic MR-01/MR-02 flag. Score changes are not causal effects.')
     c1,c2,c3=st.columns(3)
     c1.metric('Eligible POs ranked',f'{len(ranked):,}')
-    c2.metric('Highest predicted risk',f"{ranked.Model_Late_Probability.max():.1%}")
-    c3.metric('Median predicted risk',f"{ranked.Model_Late_Probability.median():.1%}")
+    c2.metric('Highest model score (uncalibrated)',f"{ranked.Model_Late_Probability.max():.1%}")
+    c3.metric('Median model score (uncalibrated)',f"{ranked.Model_Late_Probability.median():.1%}")
     show=ranked[['Model_Rank','PO_ID','Supplier_Name','Item_Name','Location_Name',
                  'Promised_Delivery_Date','Model_Late_Probability',
                  'Supplier_History_Missing','Management_Review_Flag']].copy()

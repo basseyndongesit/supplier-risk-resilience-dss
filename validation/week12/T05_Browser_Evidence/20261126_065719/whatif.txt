@@ -1,0 +1,79 @@
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Technical analysis section
+
+Scenario Comparison
+
+Predictive Ranking
+
+Interactive What-If
+
+Model Evidence
+
+Interactive What-If Prediction
+
+Explore how changes to planning assumptions affect the predicted results for this purchase order.
+
+Choose predictive model
+
+KPI 1: Late-delivery risk
+
+KPI 2: Incremental shortage
+
+KPI 3: Direct emergency premium
+
+Original baseline score
+
+27.5%
+
+KPI 1 scores are uncalibrated. Supplier history is observed evidence, not an operational control.
+
+Run KPI 1 what-if
+
+ARIA:
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Technical analysis section":
+    - radio "Scenario Comparison"
+    - paragraph: Scenario Comparison
+    - radio "Predictive Ranking"
+    - paragraph: Predictive Ranking
+    - radio "Interactive What-If" [checked]
+    - paragraph: Interactive What-If
+    - radio "Model Evidence"
+    - paragraph: Model Evidence
+  - heading "Interactive What-If Prediction" [level=3]:
+    - text: Interactive What-If Prediction
+    - link "Link to heading":
+      - /url: "#interactive-what-if-prediction"
+  - paragraph: Explore how changes to planning assumptions affect the predicted results for this purchase order.
+  - radiogroup "Choose predictive model":
+    - 'radio "KPI 1: Late-delivery risk" [checked]'
+    - paragraph: "KPI 1: Late-delivery risk"
+    - 'radio "KPI 2: Incremental shortage"'
+    - paragraph: "KPI 2: Incremental shortage"
+    - 'radio "KPI 3: Direct emergency premium"'
+    - paragraph: "KPI 3: Direct emergency premium"
+  - paragraph: Original baseline score
+  - paragraph: 27.5%
+  - paragraph: KPI 1 scores are uncalibrated. Supplier history is observed evidence, not an operational control.
+  - spinbutton "Order quantity (units)": "2120.00"
+  - button "Decrement"
+  - button "Increment"
+  - spinbutton "Planned lead time (days)": "23"
+  - button "Decrement"
+  - button "Increment"
+  - spinbutton "Completed supplier POs (previous 90 days)": "45"
+  - button "Decrement"
+  - button "Increment"
+  - spinbutton "Supplier late rate (%)": "28.89"
+  - button "Decrement"
+  - button "Increment"
+  - button "Run KPI 1 what-if":
+    - paragraph: Run KPI 1 what-if

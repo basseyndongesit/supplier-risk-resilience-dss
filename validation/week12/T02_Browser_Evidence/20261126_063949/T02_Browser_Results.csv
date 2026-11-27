@@ -1,0 +1,13 @@
+﻿PO_ID,Review_Date,Expected_Trigger,Baseline_Unmet_Demand,Max_Incremental_Shortage,Expected_Source,Status,Issues,Observed_Trigger,Observed_Flag,Observed_Review_Date,Observed_PO,Observed_MR01,Observed_MR02,Observed_Baseline,Screenshot
+4,2024-12-26,MR-01,5.33333,20.06667,Existing batch evidence,FAIL,"Locator expected to contain text '2024-12-26'
+Actual value: Historical review date 
+Call log:
+  - Expect ""to_contain_text"" get_by_test_id(""stSidebar"").get_by_test_id(""stSelectbox"").filter(has_text=""Historical review date"") with timeout 5000ms
+  - waiting for get_by_test_id(""stSidebar"").get_by_test_id(""stSelectbox"").filter(has_text=""Historical review date"")
+    14 × locator resolved to <div class=""stSelectbox"" data-testid=""stSelectbox"">…</div>
+       - unexpected value ""Historical review date""
+
+Aria snapshot:
+- group:
+  - combobox ""Historical review date"": 2024-12-26
+  - button ""Open""",,,,,,,,; 01_PO4_2024-12-26_failure.png

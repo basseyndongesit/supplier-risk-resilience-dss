@@ -1,0 +1,134 @@
+453 options available.
+0 options available.
+Skip to main content
+keyboard_double_arrow_left
+
+Existing SQLite database path
+
+Historical review date
+
+Purchase order
+
+Screen
+
+1. Overview & Risk Monitoring
+
+2. Predictive Analytics & What-If Scenarios
+
+3. Management Insights & Decision Records
+
+Deploy
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Overview section
+
+Weekly Risk Review
+
+Supplier Details
+
+Integrated Dashboard
+
+Weekly Risk Review
+
+Review-date eligibility comes from stored point-in-time DSS assessments, not the final PO_Status.
+
+POs for review
+
+453
+
+Flagged for management review
+
+130
+
+Unresolved screening
+
+0
+
+Screening filter
+
+Supplier filter
+
+Item filter
+
+453 eligible purchase orders match the selected filters.
+
+Max exposure summarizes the three scenarios; it is not an expected loss or a priority score.
+
+auto_awesome
+Help agents write better apps
+Install the official Streamlit skills so AI coding agents can build and debug your apps.
+Install
+Don't show again
+close
+
+- log: 453 options available. 0 options available.
+- log
+- link "Skip to main content":
+  - /url: "#stMain"
+- region "Sidebar":
+  - button "Collapse sidebar" [expanded]
+  - textbox "Existing SQLite database path":
+    - /placeholder: ""
+    - text: data/supplier_risk.db
+  - group:
+    - combobox "Historical review date": 2026-10-09
+    - button "Open"
+  - group:
+    - combobox "Purchase order": "4952"
+    - button "Open"
+  - radiogroup "Screen":
+    - radio "1. Overview & Risk Monitoring" [checked]
+    - paragraph: 1. Overview & Risk Monitoring
+    - radio "2. Predictive Analytics & What-If Scenarios"
+    - paragraph: 2. Predictive Analytics & What-If Scenarios
+    - radio "3. Management Insights & Decision Records"
+    - paragraph: 3. Management Insights & Decision Records
+- banner:
+  - button "Deploy"
+  - button "Main menu"
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Overview section":
+    - radio "Weekly Risk Review" [checked]
+    - paragraph: Weekly Risk Review
+    - radio "Supplier Details"
+    - paragraph: Supplier Details
+    - radio "Integrated Dashboard"
+    - paragraph: Integrated Dashboard
+  - heading "Weekly Risk Review" [level=3]:
+    - text: Weekly Risk Review
+    - link "Link to heading":
+      - /url: "#weekly-risk-review"
+  - paragraph: Review-date eligibility comes from stored point-in-time DSS assessments, not the final PO_Status.
+  - paragraph: POs for review
+  - paragraph: "453"
+  - paragraph: Flagged for management review
+  - paragraph: "130"
+  - paragraph: Unresolved screening
+  - paragraph: "0"
+  - group:
+    - combobox "Screening filter": All
+    - button "Open"
+  - group:
+    - combobox "Supplier filter": All suppliers
+    - button "Open"
+  - group:
+    - combobox "Item filter": All items
+    - button "Open"
+  - paragraph: 453 eligible purchase orders match the selected filters.
+  - button "Show/hide columns"
+  - button "Download as CSV"
+  - button "Search"
+  - button "Fullscreen"
+  - paragraph: Max exposure summarizes the three scenarios; it is not an expected loss or a priority score.
+- status:
+  - text: Help agents write better apps Install the official Streamlit skills so AI coding agents can build and debug your apps.
+  - button "Install"
+  - button "Don't show again"
+  - button "Close"

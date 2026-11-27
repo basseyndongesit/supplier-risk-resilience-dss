@@ -1,0 +1,334 @@
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Technical analysis section
+
+Scenario Comparison
+
+Predictive Ranking
+
+Interactive What-If
+
+Model Evidence
+
+Model Performance and Selection
+
+Results below come from the chronological development validation partition, not the independent final test.
+
+keyboard_arrow_down
+
+KPI 1: Late-Delivery Risk
+
+ROC-AUC
+
+0.620
+
+PR-AUC
+
+0.330
+
+Brier score
+
+0.173
+
+Log loss
+
+0.526
+
+Selected: Original frozen random forest. The sigmoid-calibration candidate was rejected because it did not improve any of these four validation metrics.
+
+Ranking discrimination is limited. Probabilities are not fully calibrated, and no operational decision threshold has been approved.
+
+keyboard_arrow_down
+
+KPI 2: Incremental Shortage
+
+Original MAE
+
+1.577
+
+Revised MAE
+
+1.578
+
+Scenario-order violations
+
+0
+
+-726
+
+Selected: Frozen random forest with a cumulative-maximum correction across the 3-, 5-, and 7-day delay scenarios.
+
+The correction prevents predicted shortage from decreasing as the delay increases. Validation MAE increased slightly; the selection prioritizes scenario consistency.
+
+keyboard_arrow_down
+
+KPI 3: Emergency Procurement Premium
+
+Original direct-model MAE
+
+46.638
+
+Revised chained MAE
+
+20.923
+
+Validation MAE reduction
+
+55.14%
+
+Selected: Revised predicted shortage multiplied by nonnegative unit-cost premium.
+
+Predicted emergency premium = revised predicted shortage multiplied by unit-cost premium
+
+This calculation mirrors the synthetic simulator's cost structure. The validation improvement does not establish real-world procurement accuracy.
+
+How to interpret model explanations
+
+The historical feature-importance charts and local attributions below describe the original frozen models. They do not explain the revised cumulative-maximum correction or chained emergency-premium calculation. Those revised steps are described explicitly above.
+
+Historical local-attribution examples are not explanations of the currently selected purchase order. Feature importance indicates predictive association, not causation.
+
+Original Model Explainability
+
+The explanations below describe original frozen models and historical validation examples, not revised KPI 2/3 calculations.
+
+These historical validation examples are independent of the PO and review date selected in the sidebar. For explanations of the selected original PO, use Screen 8 and Generate explanations.
+
+Model Explainability | Validation Evidence
+
+Read-only W10.3A explanations. Historical validation cases are not the sidebar-selected PO.
+
+KPI model
+
+Global predictor importance
+
+Increase in validation mean absolute error when a feature is shuffled. Larger positive values indicate greater predictive usefulness; negative values do not imply a protective causal effect.
+
+−0.0010
+−0.0008
+−0.0006
+−0.0004
+−0.0002
+0.0000
+0.0002
+0.0004
+0.0006
+0.0008
+0.0010
+0.0012
+0.0014
+0.0016
+0.0018
+0.0020
+0.0022
+0.0024
+0.0026
+0.0028
+0.0030
+0.0032
+0.0034
+0.0036
+0.0038
+0.0040
+0.0042
+0.0044
+0.0046
+0.0048
+0.0050
+0.0052
+0.0054
+Days_To_Promise
+Item_Category
+Order_Quantity
+Planned_Lead_D…
+Review_Month
+Supplier_Comple…
+Supplier_History…
+Supplier_Late_R…
+Supplier_Type
+Individual validation-case attribution
+
+Historical validation example
+
+Reference (percentage points)
+
+10.81
+
+Prediction (percentage points)
+
+33.47
+
+Difference (percentage points)
+
++22.66
+
+−2
+−1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+Days_To_Promise
+Item_Category
+Order_Quantity
+Planned_Lead_D…
+Review_Month
+Supplier_Comple…
+Supplier_History…
+Supplier_Late_R…
+Supplier_Type
+
+Numerical reconstruction error: 5.55e-15 percentage points. Monte Carlo permutation-path attribution against ONE fixed reference observation; not TreeSHAP or causal inference.
+
+Explanation: Compared with the selected reference case, the model's late-delivery probability estimate is 22.66 percentage points higher. The largest absolute attributed driver is Supplier_Late_Rate_90d, contributing 21.58 percentage points toward a higher estimate. Other features offset or reinforce this effect.
+
+Synthetic-data demonstration. KPI 1 probabilities are not calibrated. KPI 2 and KPI 3 targets are simulated outcomes, not realized future outcomes. Attributions are model-relative, not causal. Historical validation examples are NOT explanations for the currently selected sidebar PO.
+
+ARIA:
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Technical analysis section":
+    - radio "Scenario Comparison"
+    - paragraph: Scenario Comparison
+    - radio "Predictive Ranking"
+    - paragraph: Predictive Ranking
+    - radio "Interactive What-If"
+    - paragraph: Interactive What-If
+    - radio "Model Evidence" [checked]
+    - paragraph: Model Evidence
+  - heading "Model Performance and Selection" [level=3]:
+    - text: Model Performance and Selection
+    - link "Link to heading":
+      - /url: "#model-performance-and-selection"
+  - paragraph: Results below come from the chronological development validation partition, not the independent final test.
+  - group:
+    - paragraph: "KPI 1: Late-Delivery Risk"
+    - paragraph: ROC-AUC
+    - paragraph: "0.620"
+    - paragraph: PR-AUC
+    - paragraph: "0.330"
+    - paragraph: Brier score
+    - paragraph: "0.173"
+    - paragraph: Log loss
+    - paragraph: "0.526"
+    - paragraph:
+      - strong: "Selected:"
+      - text: Original frozen random forest. The sigmoid-calibration candidate was rejected because it did not improve any of these four validation metrics.
+    - paragraph: Ranking discrimination is limited. Probabilities are not fully calibrated, and no operational decision threshold has been approved.
+  - group:
+    - paragraph: "KPI 2: Incremental Shortage"
+    - paragraph: Original MAE
+    - paragraph: "1.577"
+    - paragraph: Revised MAE
+    - paragraph: "1.578"
+    - paragraph: Scenario-order violations
+    - paragraph: "0"
+    - paragraph: "-726"
+    - paragraph:
+      - strong: "Selected:"
+      - text: Frozen random forest with a cumulative-maximum correction across the 3-, 5-, and 7-day delay scenarios.
+    - paragraph: The correction prevents predicted shortage from decreasing as the delay increases. Validation MAE increased slightly; the selection prioritizes scenario consistency.
+  - group:
+    - paragraph: "KPI 3: Emergency Procurement Premium"
+    - paragraph: Original direct-model MAE
+    - paragraph: "46.638"
+    - paragraph: Revised chained MAE
+    - paragraph: "20.923"
+    - paragraph: Validation MAE reduction
+    - paragraph: 55.14%
+    - paragraph:
+      - strong: "Selected:"
+      - text: Revised predicted shortage multiplied by nonnegative unit-cost premium.
+    - code: Predicted emergency premium = revised predicted shortage multiplied by unit-cost premium
+    - paragraph: This calculation mirrors the synthetic simulator's cost structure. The validation improvement does not establish real-world procurement accuracy.
+  - heading "How to interpret model explanations" [level=4]:
+    - text: How to interpret model explanations
+    - link "Link to heading":
+      - /url: "#how-to-interpret-model-explanations"
+  - paragraph:
+    - text: The historical feature-importance charts and local attributions below describe the
+    - strong: original frozen models
+    - text: . They do not explain the revised cumulative-maximum correction or chained emergency-premium calculation. Those revised steps are described explicitly above.
+  - paragraph: Historical local-attribution examples are not explanations of the currently selected purchase order. Feature importance indicates predictive association, not causation.
+  - separator
+  - heading "Original Model Explainability" [level=4]:
+    - text: Original Model Explainability
+    - link "Link to heading":
+      - /url: "#original-model-explainability"
+  - paragraph: The explanations below describe original frozen models and historical validation examples, not revised KPI 2/3 calculations.
+  - status:
+    - paragraph: These historical validation examples are independent of the PO and review date selected in the sidebar. For explanations of the selected original PO, use Screen 8 and Generate explanations.
+  - heading "Model Explainability | Validation Evidence" [level=3]:
+    - text: Model Explainability | Validation Evidence
+    - link "Link to heading":
+      - /url: "#model-explainability-validation-evidence"
+  - paragraph: Read-only W10.3A explanations. Historical validation cases are not the sidebar-selected PO.
+  - group:
+    - combobox "KPI model": Late-delivery probability
+    - button "Open"
+  - heading "Global predictor importance" [level=4]:
+    - text: Global predictor importance
+    - link "Link to heading":
+      - /url: "#global-predictor-importance"
+  - paragraph: Increase in validation mean absolute error when a feature is shuffled. Larger positive values indicate greater predictive usefulness; negative values do not imply a protective causal effect.
+  - button "Show data"
+  - button "Download as PNG"
+  - button "Copy Vega-Lite spec"
+  - button "Fullscreen"
+  - img: −0.0010 −0.0008 −0.0006 −0.0004 −0.0002 0.0000 0.0002 0.0004 0.0006 0.0008 0.0010 0.0012 0.0014 0.0016 0.0018 0.0020 0.0022 0.0024 0.0026 0.0028 0.0030 0.0032 0.0034 0.0036 0.0038 0.0040 0.0042 0.0044 0.0046 0.0048 0.0050 0.0052 0.0054 Days_To_Promise Item_Category Order_Quantity Planned_Lead_D… Review_Month Supplier_Comple… Supplier_History… Supplier_Late_R… Supplier_Type
+  - button "Show/hide columns"
+  - button "Download as CSV"
+  - button "Search"
+  - button "Fullscreen"
+  - heading "Individual validation-case attribution" [level=4]:
+    - text: Individual validation-case attribution
+    - link "Link to heading":
+      - /url: "#individual-validation-case-attribution"
+  - group:
+    - combobox "Historical validation example": Example 2 · PO 14653 · 2026-04-09
+    - button "Open"
+  - paragraph: Reference (percentage points)
+  - paragraph: "10.81"
+  - paragraph: Prediction (percentage points)
+  - paragraph: "33.47"
+  - paragraph: Difference (percentage points)
+  - paragraph: "+22.66"
+  - button "Show data"
+  - button "Download as PNG"
+  - button "Copy Vega-Lite spec"
+  - button "Fullscreen"
+  - img: −2 −1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 Days_To_Promise Item_Category Order_Quantity Planned_Lead_D… Review_Month Supplier_Comple… Supplier_History… Supplier_Late_R… Supplier_Type
+  - button "Show/hide columns"
+  - button "Download as CSV"
+  - button "Search"
+  - button "Fullscreen"
+  - paragraph: "Numerical reconstruction error: 5.55e-15 percentage points. Monte Carlo permutation-path attribution against ONE fixed reference observation; not TreeSHAP or causal inference."
+  - status:
+    - paragraph: "Explanation: Compared with the selected reference case, the model's late-delivery probability estimate is 22.66 percentage points higher. The largest absolute attributed driver is Supplier_Late_Rate_90d, contributing 21.58 percentage points toward a higher estimate. Other features offset or reinforce this effect."
+  - alert:
+    - paragraph: Synthetic-data demonstration. KPI 1 probabilities are not calibrated. KPI 2 and KPI 3 targets are simulated outcomes, not realized future outcomes. Attributions are model-relative, not causal. Historical validation examples are NOT explanations for the currently selected sidebar PO.

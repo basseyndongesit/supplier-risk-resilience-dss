@@ -1,0 +1,74 @@
+453 options available.
+0 options available.
+Skip to main content
+keyboard_double_arrow_left
+
+Existing SQLite database path
+
+Historical review date
+
+Purchase order
+
+Screen
+
+1. Overview & Risk Monitoring
+
+2. Predictive Analytics & What-If Scenarios
+
+3. Management Insights & Decision Records
+
+Deploy
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Overview section
+
+Weekly Risk Review
+
+Supplier Details
+
+Integrated Dashboard
+
+Weekly Risk Review
+
+Review-date eligibility comes from stored point-in-time DSS assessments, not the final PO_Status.
+
+POs for review
+
+453
+
+Flagged for management review
+
+130
+
+Unresolved screening
+
+0
+
+Screening filter
+
+Supplier filter
+
+Item filter
+
+453 eligible purchase orders match the selected filters.
+
+Max exposure summarizes the three scenarios; it is not an expected loss or a priority score.
+
+auto_awesome
+Help agents write better apps
+Install the official Streamlit skills so AI coding agents can build and debug your apps.
+Install
+Don't show again
+close
+No results
+
+- log: 453 options available. 0 options available.
+- log
+- region "Sidebar":
+  - group:
+    - combobox "Purchase order" [expanded]: "999999"
+- listbox "Purchase order Open":
+  - option "No results"
+- button "Dismiss"

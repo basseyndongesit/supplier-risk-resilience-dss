@@ -1,0 +1,145 @@
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Overview section
+
+Weekly Risk Review
+
+Supplier Details
+
+Integrated Dashboard
+
+Integrated Three-KPI Decision Dashboard
+
+Original purchase-order predictions are shown by default.
+
+Purchase order: 4952 | Review date: 2026-10-09 | Supplier: Supplier 053
+
+No saved What-If scenario is available for this purchase order. Showing original predictions.
+
+Late-delivery model score
+
+27.5%
+
+Largest predicted additional shortage
+
+505.33 units
+
+Largest chained emergency premium
+
+237.51
+
+The maximum is taken across 3/5/7-day delays; it is not an expected loss. Currency units are unspecified.
+
+Predicted consequences of assumed delivery delays — original PO
+
+Direct premium uses the separately trained KPI 3 model. Chained premium = predicted KPI 2 shortage × known unit-price premium; it had lower independent-test error. Negative raw model outputs are clipped to zero.
+
+Historical operational evidence (not model predictions)
+
+Management-review screening: Yes
+
+Stored maximum incremental shortage: 653.57 units
+
+Stored values are retrospective simulator assessments, not realized future outcomes. They are separate from frozen-model predictions.
+
+What this means for your decision
+
+The late-delivery model assigns a score of 27.5%. This score is not a calibrated event probability.
+
+The highest modeled additional shortage across the three delays is 505.3 units. Check available stock and demand before deciding on mitigation.
+
+The highest chained emergency purchasing premium is approximately 237.51 currency units. This is an incremental premium estimate, not total purchasing cost.
+
+The stored operational screening rules request management review; this is not an automatic purchase instruction. The item is marked high criticality.
+
+Suggested human review: Confirm supplier delivery status, inventory availability, item criticality, and feasible alternatives before recording an action.
+
+keyboard_arrow_right
+
+Why did the models produce these predictions? (Original PO)
+
+Human decision record
+
+No human decision is recorded for this PO/review date. Use Screen 9 to record one.
+
+The explanation above relates to the selected purchase order. Screen 7 provides additional model-performance evidence.
+
+Predictions are provided for human review; the system does not automatically make purchasing decisions.
+
+ARIA:
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Overview section":
+    - radio "Weekly Risk Review"
+    - paragraph: Weekly Risk Review
+    - radio "Supplier Details"
+    - paragraph: Supplier Details
+    - radio "Integrated Dashboard" [checked]
+    - paragraph: Integrated Dashboard
+  - heading "Integrated Three-KPI Decision Dashboard" [level=3]:
+    - text: Integrated Three-KPI Decision Dashboard
+    - link "Link to heading":
+      - /url: "#integrated-three-kpi-decision-dashboard"
+  - paragraph: Original purchase-order predictions are shown by default.
+  - paragraph:
+    - strong: "Purchase order:"
+    - text: 4952 |
+    - strong: "Review date:"
+    - text: 2026-10-09 |
+    - strong: "Supplier:"
+    - text: Supplier 053
+  - status:
+    - paragraph: No saved What-If scenario is available for this purchase order. Showing original predictions.
+  - paragraph: Late-delivery model score
+  - paragraph: 27.5%
+  - paragraph: Largest predicted additional shortage
+  - paragraph: 505.33 units
+  - paragraph: Largest chained emergency premium
+  - paragraph: "237.51"
+  - paragraph: The maximum is taken across 3/5/7-day delays; it is not an expected loss. Currency units are unspecified.
+  - heading "Predicted consequences of assumed delivery delays — original PO" [level=4]:
+    - text: Predicted consequences of assumed delivery delays — original PO
+    - link "Link to heading":
+      - /url: "#predicted-consequences-of-assumed-delivery-delays-original-po"
+  - button "Show/hide columns"
+  - button "Download as CSV"
+  - button "Search"
+  - button "Fullscreen"
+  - paragraph: Direct premium uses the separately trained KPI 3 model. Chained premium = predicted KPI 2 shortage × known unit-price premium; it had lower independent-test error. Negative raw model outputs are clipped to zero.
+  - heading "Historical operational evidence (not model predictions)" [level=4]:
+    - text: Historical operational evidence (not model predictions)
+    - link "Link to heading":
+      - /url: "#historical-operational-evidence-not-model-predictions"
+  - paragraph:
+    - strong: "Management-review screening:"
+    - text: "Yes"
+  - paragraph:
+    - strong: "Stored maximum incremental shortage:"
+    - text: 653.57 units
+  - paragraph: Stored values are retrospective simulator assessments, not realized future outcomes. They are separate from frozen-model predictions.
+  - heading "What this means for your decision" [level=4]:
+    - text: What this means for your decision
+    - link "Link to heading":
+      - /url: "#what-this-means-for-your-decision"
+  - paragraph: The late-delivery model assigns a score of 27.5%. This score is not a calibrated event probability.
+  - paragraph: The highest modeled additional shortage across the three delays is 505.3 units. Check available stock and demand before deciding on mitigation.
+  - paragraph: The highest chained emergency purchasing premium is approximately 237.51 currency units. This is an incremental premium estimate, not total purchasing cost.
+  - paragraph: The stored operational screening rules request management review; this is not an automatic purchase instruction. The item is marked high criticality.
+  - paragraph:
+    - strong: "Suggested human review:"
+    - text: Confirm supplier delivery status, inventory availability, item criticality, and feasible alternatives before recording an action.
+  - group:
+    - paragraph: Why did the models produce these predictions? (Original PO)
+  - heading "Human decision record" [level=4]:
+    - text: Human decision record
+    - link "Link to heading":
+      - /url: "#human-decision-record"
+  - paragraph: No human decision is recorded for this PO/review date. Use Screen 9 to record one.
+  - paragraph: The explanation above relates to the selected purchase order. Screen 7 provides additional model-performance evidence.
+  - paragraph: Predictions are provided for human review; the system does not automatically make purchasing decisions.

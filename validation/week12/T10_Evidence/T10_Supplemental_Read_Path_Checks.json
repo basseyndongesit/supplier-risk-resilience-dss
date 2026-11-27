@@ -1,0 +1,56 @@
+{
+  "scope": "read path and chart input, not live browser",
+  "cases": [
+    {
+      "case": "normal",
+      "po": 23938,
+      "date": "2024-12-12",
+      "pass": true,
+      "rows": 3,
+      "chart_points": [
+        {
+          "Delay_Scenario_Days": 3,
+          "Incremental_Shortage_Units": 235.8
+        },
+        {
+          "Delay_Scenario_Days": 5,
+          "Incremental_Shortage_Units": 393.0
+        },
+        {
+          "Delay_Scenario_Days": 7,
+          "Incremental_Shortage_Units": 550.2
+        }
+      ],
+      "note": "Read path and chart input reconciled; not live rendered browser verification"
+    },
+    {
+      "case": "zero-shortage-boundary",
+      "po": 61,
+      "date": "2024-11-07",
+      "pass": true,
+      "rows": 3,
+      "chart_points": [
+        {
+          "Delay_Scenario_Days": 3,
+          "Incremental_Shortage_Units": 0.0
+        },
+        {
+          "Delay_Scenario_Days": 5,
+          "Incremental_Shortage_Units": 0.0
+        },
+        {
+          "Delay_Scenario_Days": 7,
+          "Incremental_Shortage_Units": 0.0
+        }
+      ],
+      "note": "Read path and chart input reconciled; not live rendered browser verification"
+    },
+    {
+      "case": "missing-assessment",
+      "po": 999999,
+      "date": "2026-10-09",
+      "pass": true,
+      "note": "app shows No stored scenarios when scenario_rows empty"
+    }
+  ]
+}

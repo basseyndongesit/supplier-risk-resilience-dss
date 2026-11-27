@@ -1,0 +1,124 @@
+﻿Case,Layer,Status,Evidence
+missing feature,guard,PASS,Missing model input: Safety_Stock_Level_at_review
+negative inventory,guard,PASS,Invalid nonnegative input: Available_Inventory_at_review
+zero quantity,guard,PASS,Order_Quantity must be positive
+negative premium,guard,PASS,Invalid nonnegative input: Unit_Cost_Premium
+unsupported delay 4,entry guard,PASS,"Delay must be exactly 3, 5, or 7 days"
+unsupported delay 3.5,entry guard,PASS,"Delay must be exactly 3, 5, or 7 days"
+late rate >100%,guard,PASS,Late rate must be between zero and one when supplier history exists
+empty or invalid PO selection,browser,PASS,Invalid search unavailable; original PO retained
+unsupported delay options,browser,PASS,"['3', '5', '7']"
+negative inventory restriction,browser,PASS,Available inventory (units): min=0
+zero order quantity restriction,browser,PASS,Order quantity (units): min=1
+zero demand,browser,REVIEW,"Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect ""to_be_visible"" get_by_test_id(""stMain"").get_by_text(""Automatically generated what-if summary"") with timeout 60000ms
+  - waiting for get_by_test_id(""stMain"").get_by_text(""Automatically generated what-if summary"")
+
+Aria snapshot:
+- log
+- log
+- link ""Skip to main content"":
+  - /url: ""#stMain""
+- region ""Sidebar"":
+  - textbox ""Existing SQLite database path"":
+    - /placeholder: """"
+    - text: data/supplier_risk.db
+  - group:
+    - combobox ""Historical review date"": 2026-10-09
+    - button ""Open""
+  - group:
+    - combobox ""Purchase order"": ""4952""
+    - button ""Open""
+  - radiogroup ""Screen"":
+    - radio ""1. Overview & Risk Monitoring""
+    - paragraph: 1. Overview & Risk Monitoring
+    - radio ""2. Predictive Analytics & What-If Scenarios"" [checked]
+    - paragraph: 2. Predictive Analytics & What-If Scenarios
+    - radio ""3. Management Insights & Decision Records""
+    - paragraph: 3. Management Insights & Decision Records
+- banner:
+  - button ""Deploy""
+  - button ""Main menu""
+- main:
+  - heading ""Supplier Risk & Resilience DSS"" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link ""Link to heading"":
+      - /url: ""#supplier-risk-and-resilience-dss""
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup ""Technical analysis section"":
+    - radio ""Scenario Comparison""
+    - paragraph: Scenario Comparison
+    - radio ""Predictive Ranking""
+    - paragraph: Predictive Ranking
+    - radio ""Interactive What-If"" [checked]
+    - paragraph: Interactive What-If
+    - radio ""Model Evidence""
+    - paragraph: Model Evidence
+  - heading ""Interactive What-If Prediction"" [level=3]:
+    - text: Interactive What-If Prediction
+    - link ""Link to heading"":
+      - /url: ""#interactive-what-if-prediction""
+  - paragraph: Explore how changes to planning assumptions affect the predicted results for this purchase order.
+  - radiogroup ""Choose predictive model"":
+    - 'radio ""KPI 1: Late-delivery risk""'
+    - paragraph: ""KPI 1: Late-delivery risk""
+    - 'radio ""KPI 2: Incremental shortage"" [checked]'
+    - paragraph: ""KPI 2: Incremental shortage""
+    - 'radio ""KPI 3: Direct emergency premium""'
+    - paragraph: ""KPI 3: Direct emergency premium""
+  - group:
+    - paragraph: ""Model Comparison: Incremental Shortage Scenarios""
+  - separator
+  - heading ""Explore Hypothetical Changes"" [level=4]:
+    - text: Explore Hypothetical Changes
+    - link ""Link to heading"":
+      - /url: ""#explore-hypothetical-changes""
+  - paragraph: Change the assumptions below to compare new predictions with the original purchase order. These are estimates, not guaranteed outcomes.
+  - spinbutton ""Order quantity (units)"": ""2120""
+  - button ""Decrement""
+  - button ""Increment""
+  - spinbutton ""Safety stock level (units)"": ""542""
+  - button ""Decrement""
+  - button ""Increment""
+  - group:
+    - combobox ""Assumed delivery delay (days)"": ""7""
+    - button ""Open""
+  - spinbutton ""Available inventory (units)"": ""2""
+  - button ""Decrement""
+  - button ""Increment""
+  - spinbutton ""30-day average daily demand (units)"": ""0.00""
+  - button ""Decrement"" [disabled]
+  - button ""Increment""
+  - button ""Calculate Scenario"":
+    - paragraph: Calculate Scenario
+  - heading ""Baseline vs. Scenario Predictions"" [level=4]:
+    - text: Baseline vs. Scenario Predictions
+    - link ""Link to heading"":
+      - /url: ""#baseline-vs-scenario-predictions""
+  - button ""Show/hide columns""
+  - button ""Download as CSV""
+  - button ""Search""
+  - button ""Fullscreen""
+  - paragraph: Baseline prediction
+  - paragraph: ""505.33""
+  - paragraph: Scenario prediction
+  - paragraph: ""70.13""
+  - paragraph: Prediction difference
+  - paragraph: ""-435.20""
+  - paragraph: ""Selected comparison: 7-day assumed delay. Values are expressed in shortage units.""
+  - paragraph: ""Prediction reliability: 2 input(s) exceed the training-data 99th percentile.""
+  - group:
+    - paragraph: Prediction Reliability Details
+  - paragraph: These predictions are estimates, not guaranteed outcomes.
+  - group:
+    - paragraph: Model Assumptions and Limitations
+- status:
+  - text: Help agents write better apps Install the official Streamlit skills so AI coding agents can build and debug your apps.
+  - button ""Install""
+  - button ""Don't show again""
+  - button ""Close"""
+negative premium restriction,browser,PASS,Emergency unit-price premium (currency units): min=0
+late rate restriction,browser,PASS,Supplier late rate (%): max=100

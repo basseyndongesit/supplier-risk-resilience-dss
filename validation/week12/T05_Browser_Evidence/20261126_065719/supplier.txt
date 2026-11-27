@@ -1,0 +1,90 @@
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Overview section
+
+Weekly Risk Review
+
+Supplier Details
+
+Integrated Dashboard
+
+PO / Supplier Risk Detail
+Purchase order information
+
+Supplier completed POs (90 days)
+
+45
+
+Supplier late rate (90 days)
+
+28.9%
+
+Available inventory at review
+
+2
+
+Inventory and demand at the review date
+
+Safety stock (units)
+
+542
+
+30-day average daily demand
+
+93.37
+
+Days of demand history
+
+30
+
+Supplier history includes only deliveries known by the selected historical review date. Full feature-lineage verification remains limited (VAL-24).
+
+An experimental late-delivery risk score is available in Screen 2 → Predictive Ranking. The model is not calibrated or approved for operational decision-making. No validated operational late-delivery probability is currently available.
+
+ARIA:
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Overview section":
+    - radio "Weekly Risk Review"
+    - paragraph: Weekly Risk Review
+    - radio "Supplier Details" [checked]
+    - paragraph: Supplier Details
+    - radio "Integrated Dashboard"
+    - paragraph: Integrated Dashboard
+  - heading "PO / Supplier Risk Detail" [level=3]:
+    - text: PO / Supplier Risk Detail
+    - link "Link to heading":
+      - /url: "#po-supplier-risk-detail"
+  - heading "Purchase order information" [level=4]:
+    - text: Purchase order information
+    - link "Link to heading":
+      - /url: "#purchase-order-information"
+  - button "Show/hide columns"
+  - button "Download as CSV"
+  - button "Search"
+  - button "Fullscreen"
+  - paragraph: Supplier completed POs (90 days)
+  - paragraph: "45"
+  - paragraph: Supplier late rate (90 days)
+  - paragraph: 28.9%
+  - paragraph: Available inventory at review
+  - paragraph: "2"
+  - heading "Inventory and demand at the review date" [level=4]:
+    - text: Inventory and demand at the review date
+    - link "Link to heading":
+      - /url: "#inventory-and-demand-at-the-review-date"
+  - paragraph: Safety stock (units)
+  - paragraph: "542"
+  - paragraph: 30-day average daily demand
+  - paragraph: "93.37"
+  - paragraph: Days of demand history
+  - paragraph: "30"
+  - paragraph: Supplier history includes only deliveries known by the selected historical review date. Full feature-lineage verification remains limited (VAL-24).
+  - status:
+    - paragraph: An experimental late-delivery risk score is available in Screen 2 → Predictive Ranking. The model is not calibrated or approved for operational decision-making. No validated operational late-delivery probability is currently available.

@@ -1,0 +1,86 @@
+453 options available.
+0 options available.
+3 options available.
+Skip to main content
+
+Existing SQLite database path
+
+Historical review date
+
+Purchase order
+
+Screen
+
+1. Overview & Risk Monitoring
+
+2. Predictive Analytics & What-If Scenarios
+
+3. Management Insights & Decision Records
+
+Deploy
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Technical analysis section
+
+Scenario Comparison
+
+Predictive Ranking
+
+Interactive What-If
+
+Model Evidence
+
+Interactive What-If Prediction
+
+Explore how changes to planning assumptions affect the predicted results for this purchase order.
+
+Choose predictive model
+
+KPI 1: Late-delivery risk
+
+KPI 2: Incremental shortage
+
+KPI 3: Direct emergency premium
+
+keyboard_arrow_right
+
+Model Comparison: Incremental Shortage Scenarios
+
+Explore Hypothetical Changes
+
+Change the assumptions below to compare new predictions with the original purchase order. These are estimates, not guaranteed outcomes.
+
+Order quantity (units)
+
+Safety stock level (units)
+
+Assumed delivery delay (days)
+
+Available inventory (units)
+
+30-day average daily demand (units)
+
+Calculate Scenario
+
+auto_awesome
+Help agents write better apps
+Install the official Streamlit skills so AI coding agents can build and debug your apps.
+Install
+Don't show again
+close
+3
+5
+7
+
+- log: 453 options available. 0 options available. 3 options available.
+- log
+- main:
+  - group:
+    - combobox "Assumed delivery delay (days)" [expanded]: "7"
+- listbox "Assumed delivery delay (days) Open":
+  - option "3"
+  - option "5"
+  - option "7" [selected]
+- button "Dismiss"

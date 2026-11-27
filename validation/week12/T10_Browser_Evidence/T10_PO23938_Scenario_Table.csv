@@ -1,0 +1,4 @@
+﻿Delay (days),Stockout days with delay,Additional stockout days,Unmet demand with delay (units),Additional shortage (units),Additional emergency premium ($)
+3,19,3,1493.4,235.8,301.82
+5,21,5,1650.6,393,503.04
+7,23,7,1807.8,550.2,704.26

@@ -1,0 +1,218 @@
+{
+  "status": "PASS_ANALYSIS_COMPLETED",
+  "scope": "Frozen development-validation set only; no independent test access or retraining",
+  "prespecified_conditions": [
+    "Demand_SMA_30d +20%",
+    "Planned_Lead_Days +20%"
+  ],
+  "file_hashes": {
+    "validation_csv": "437f39ee48abcb9e4d383d13803cdf81c304c7944e24b3c1b8959e89125c74c5",
+    "kpi2_model": "014edabd936c91f67a842e34485b5ffb1ba09af2b522d0eef8eca2e8351e39ad",
+    "kpi3_direct_model": "e8b86ead4bdc2040642a88a0eb0993f35d30438231d7bf222f3a3955d2400013"
+  },
+  "rows": 27198,
+  "scenario_groups": 9066,
+  "baseline": {
+    "kpi2": {
+      "n": 27198,
+      "mae": 1.5777876114563236
+    },
+    "kpi3_chained": {
+      "n": 27198,
+      "mae": 20.923327716234056
+    },
+    "kpi3_direct_reference": {
+      "n": 27198,
+      "mae": 46.63839765971776
+    }
+  },
+  "subgroup_errors": {
+    "Item_Criticality": {
+      "High": {
+        "kpi2": {
+          "n": 7092,
+          "mae": 1.5543531507340465
+        },
+        "kpi3_chained": {
+          "n": 7092,
+          "mae": 28.535647132258166
+        },
+        "kpi3_direct_reference": {
+          "n": 7092,
+          "mae": 57.15669694294474
+        }
+      },
+      "Low": {
+        "kpi2": {
+          "n": 8895,
+          "mae": 1.589022600801467
+        },
+        "kpi3_chained": {
+          "n": 8895,
+          "mae": 18.269272874477373
+        },
+        "kpi3_direct_reference": {
+          "n": 8895,
+          "mae": 42.415488438917265
+        }
+      },
+      "Medium": {
+        "kpi2": {
+          "n": 11211,
+          "mae": 1.5836980534523404
+        },
+        "kpi3_chained": {
+          "n": 11211,
+          "mae": 18.213600530343655
+        },
+        "kpi3_direct_reference": {
+          "n": 11211,
+          "mae": 43.33512400013117
+        }
+      }
+    },
+    "Supplier_Type": {
+      "Distributor": {
+        "kpi2": {
+          "n": 8091,
+          "mae": 1.3955865736048494
+        },
+        "kpi3_chained": {
+          "n": 8091,
+          "mae": 10.154532115436737
+        },
+        "kpi3_direct_reference": {
+          "n": 8091,
+          "mae": 26.803865300191458
+        }
+      },
+      "Manufacturer": {
+        "kpi2": {
+          "n": 10413,
+          "mae": 1.588778399314185
+        },
+        "kpi3_chained": {
+          "n": 10413,
+          "mae": 32.38529868416933
+        },
+        "kpi3_direct_reference": {
+          "n": 10413,
+          "mae": 71.40483323626545
+        }
+      },
+      "Specialty Supplier": {
+        "kpi2": {
+          "n": 8694,
+          "mae": 1.7341876026332697
+        },
+        "kpi3_chained": {
+          "n": 8694,
+          "mae": 17.216957980432483
+        },
+        "kpi3_direct_reference": {
+          "n": 8694,
+          "mae": 35.43392419092736
+        }
+      }
+    },
+    "Delay_Scenario_Days": {
+      "3": {
+        "kpi2": {
+          "n": 9066,
+          "mae": 1.0515320912517
+        },
+        "kpi3_chained": {
+          "n": 9066,
+          "mae": 13.173194622487568
+        },
+        "kpi3_direct_reference": {
+          "n": 9066,
+          "mae": 27.199680728289216
+        }
+      },
+      "5": {
+        "kpi2": {
+          "n": 9066,
+          "mae": 1.4815905025802727
+        },
+        "kpi3_chained": {
+          "n": 9066,
+          "mae": 19.539044040115623
+        },
+        "kpi3_direct_reference": {
+          "n": 9066,
+          "mae": 45.01600068741999
+        }
+      },
+      "7": {
+        "kpi2": {
+          "n": 9066,
+          "mae": 2.2002402405369983
+        },
+        "kpi3_chained": {
+          "n": 9066,
+          "mae": 30.057744486098972
+        },
+        "kpi3_direct_reference": {
+          "n": 9066,
+          "mae": 67.69951156344408
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "demand_plus_20_percent": {
+      "changed_feature": "Demand_SMA_30d",
+      "multiplier": 1.2,
+      "kpi2": {
+        "mean_prediction_before": 7.048138186794117,
+        "mean_prediction_after": 9.346985239950131,
+        "mean_change": 2.2988470531560146,
+        "mean_absolute_change": 2.3098534112053493,
+        "percent_rows_changed": 75.86219574968747,
+        "percent_rows_decreased": 8.94918744025296
+      },
+      "kpi3_chained": {
+        "mean_prediction_before": 100.04171364810892,
+        "mean_prediction_after": 130.2376060674708,
+        "mean_change": 30.1958924193619,
+        "mean_absolute_change": 30.32129596753463,
+        "percent_rows_changed": 75.78130744907713,
+        "percent_rows_decreased": 8.938157217442459
+      },
+      "monotonicity_violations_kpi2": 0,
+      "monotonicity_violations_kpi3": 0,
+      "interpretation": "Model-input perturbation; targets held fixed. Not a counterfactual accuracy test."
+    },
+    "planned_lead_plus_20_percent": {
+      "changed_feature": "Planned_Lead_Days",
+      "multiplier": 1.2,
+      "kpi2": {
+        "mean_prediction_before": 7.048138186794117,
+        "mean_prediction_after": 7.152405786835598,
+        "mean_change": 0.10426760004148225,
+        "mean_absolute_change": 0.11583246917327228,
+        "percent_rows_changed": 47.06228399146996,
+        "percent_rows_decreased": 10.305904845944555
+      },
+      "kpi3_chained": {
+        "mean_prediction_before": 100.04171364810892,
+        "mean_prediction_after": 101.60433425902774,
+        "mean_change": 1.5626206109187908,
+        "mean_absolute_change": 1.7088366546452718,
+        "percent_rows_changed": 47.014486359291126,
+        "percent_rows_decreased": 10.29119788219722
+      },
+      "monotonicity_violations_kpi2": 0,
+      "monotonicity_violations_kpi3": 0,
+      "interpretation": "Model-input perturbation; targets held fixed. Not a counterfactual accuracy test."
+    }
+  },
+  "limitations": [
+    "Development-validation data only",
+    "Sensitivity inputs changed without re-simulating targets or other correlated features",
+    "Lead-time multiplier may produce noninteger planned lead days; this is a mathematical input perturbation, not necessarily an operationally feasible PO",
+    "No prespecified acceptable subgroup error or sensitivity threshold; PASS means calculations completed, not that robustness is proven",
+    "Synthetic scenario-surrogate targets are not observed real-world outcomes"
+  ]
+}

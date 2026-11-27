@@ -1,0 +1,11 @@
+{
+  "validation_sha256": "437f39ee48abcb9e4d383d13803cdf81c304c7944e24b3c1b8959e89125c74c5",
+  "sklearn_version": "1.9.1",
+  "rows": 27198,
+  "groups": 9066,
+  "zero_baseline_mae": 7.018007446135745,
+  "original_mae": 1.5768210648349248,
+  "corrected_mae": 1.5777876114563236,
+  "original_ordering_violations": 726,
+  "corrected_ordering_violations": 0
+}

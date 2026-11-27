@@ -1,0 +1,21 @@
+﻿Check,Status,Evidence
+supplier runtime,PASS,supplier.txt/png
+Supplier Details correction,PASS,supplier.txt
+ranking runtime,PASS,ranking.txt/png
+Ranking not screening flag,PASS,ranking.txt
+Adjacent calibration caveat,PASS,ranking.txt
+No causal interpretation,REVIEW,ranking.txt
+Separate table labels (source + rendered grid),PASS,ranking.png; source mapping; visual column check required
+management navigation/check,REVIEW,"Locator.click: Error: strict mode violation: get_by_text(""Management Review"", exact=True) resolved to 2 elements:
+    1) <p>Management Review</p> aka get_by_role(""radiogroup"", name=""Management section"").get_by_text(""Management Review"")
+    2) <span id="":r2:"" data-heading-text="""" class=""st-emotion-cache-0 e12uj6qz3"">Management Review</span> aka locator(""#management-review"").get_by_text(""Management Review"")
+
+Call log:
+  - waiting for get_by_text(""Management Review"", exact=True)
+"
+dashboard runtime,PASS,dashboard.txt/png
+Dashboard calibration and flag distinction,REVIEW,dashboard.txt
+whatif runtime,PASS,whatif.txt/png
+What-if noncausal wording,REVIEW,whatif.txt
+model runtime,PASS,model.txt/png
+Model evidence calibration caveat,PASS,model.txt

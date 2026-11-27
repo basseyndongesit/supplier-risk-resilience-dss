@@ -1,0 +1,10 @@
+{
+  "test": "T05",
+  "timestamp_utc": "2026-11-26T12:57:39.392387+00:00",
+  "url": "http://localhost:8502",
+  "app_sha256": "a3375f4b30b7f768d9281feb47073d5c8150725668a1b088fc619c8091d762f3",
+  "passed": 10,
+  "review": 4,
+  "status": "INCOMPLETE",
+  "scope": "Targeted wording checks; semantic review and visual grid confirmation still required."
+}

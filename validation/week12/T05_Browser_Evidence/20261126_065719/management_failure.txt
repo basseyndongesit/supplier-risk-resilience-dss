@@ -1,0 +1,66 @@
+Supplier Risk & Resilience DSS
+
+Research prototype using synthetic healthcare procurement data. Predictions support human review.
+
+Management section
+
+Management Review
+
+Decision Records
+
+Management Review
+
+Management review flag
+
+Yes
+
+Why this order requires review
+
+MR-01 - Delivery-delay exposure: Up to 653.57 additional units of unmet demand across the assumed delays.
+
+MR-02 - Critical item already exposed: High criticality and 744.93 baseline unmet units.
+
+keyboard_arrow_right
+
+Recorded technical rule evidence
+
+Independent on-screen MR-01/MR-02 consistency check: Consistent
+
+MR-01: any valid scenario has incremental shortage > 0. MR-02: high-criticality item and baseline unmet demand > 0. The flag is shared across the three scenarios.
+
+The review flag requests human attention; it is not an automatic intervention decision.
+
+ARIA:
+- main:
+  - heading "Supplier Risk & Resilience DSS" [level=1]:
+    - text: Supplier Risk & Resilience DSS
+    - link "Link to heading":
+      - /url: "#supplier-risk-and-resilience-dss"
+  - paragraph: Research prototype using synthetic healthcare procurement data. Predictions support human review.
+  - radiogroup "Management section":
+    - radio "Management Review" [checked]
+    - paragraph: Management Review
+    - radio "Decision Records"
+    - paragraph: Decision Records
+  - heading "Management Review" [level=3]:
+    - text: Management Review
+    - link "Link to heading":
+      - /url: "#management-review"
+  - paragraph: Management review flag
+  - paragraph: "Yes"
+  - heading "Why this order requires review" [level=4]:
+    - text: Why this order requires review
+    - link "Link to heading":
+      - /url: "#why-this-order-requires-review"
+  - paragraph:
+    - strong: "MR-01 - Delivery-delay exposure:"
+    - text: Up to 653.57 additional units of unmet demand across the assumed delays.
+  - paragraph:
+    - strong: "MR-02 - Critical item already exposed:"
+    - text: High criticality and 744.93 baseline unmet units.
+  - group:
+    - paragraph: Recorded technical rule evidence
+  - paragraph: "Independent on-screen MR-01/MR-02 consistency check: Consistent"
+  - paragraph: "MR-01: any valid scenario has incremental shortage > 0. MR-02: high-criticality item and baseline unmet demand > 0. The flag is shared across the three scenarios."
+  - status:
+    - paragraph: The review flag requests human attention; it is not an automatic intervention decision.

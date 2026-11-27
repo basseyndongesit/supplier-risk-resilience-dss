@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Stratified sample parity only; not full-dataset point-in-time provenance audit",
+  "validation_sha256": "437f39ee48abcb9e4d383d13803cdf81c304c7944e24b3c1b8959e89125c74c5",
+  "sample_groups": 30,
+  "sample_scenario_rows": 90,
+  "features_per_row": 17,
+  "feature_comparisons_matched": 1530,
+  "history_missing_groups": 0,
+  "history_present_groups": 30,
+  "sample_review_min": "2026-01-08",
+  "sample_review_max": "2026-05-21",
+  "failures": [],
+  "failure_count": 0,
+  "limitations": [
+    "End-of-day review convention required",
+    "Cost field historical availability not independently timestamp-audited",
+    "Frozen original test CSV not available"
+  ]
+}
