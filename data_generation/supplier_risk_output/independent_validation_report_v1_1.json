@@ -1,0 +1,583 @@
+{
+  "validator_version": "1.1",
+  "specification": "Supplier Risk DSS Database Validation Rules Specification v1.0 (Deliverable 2 draft pending approval)",
+  "run_timestamp_utc": "2026-10-12T02:50:42.335323+00:00",
+  "database": "supplier_risk_output\\supplier_risk.db",
+  "metadata_path": "supplier_risk_output\\generation_metadata.json",
+  "csv_dir": "supplier_risk_output",
+  "overall_status": "INCOMPLETE",
+  "status_counts": {
+    "PASS": 37,
+    "NOT_EVALUABLE": 6,
+    "NOT_APPLICABLE": 5
+  },
+  "table_counts": {
+    "Suppliers": 100,
+    "Items": 200,
+    "Locations": 5,
+    "Purchase_Orders": 30575,
+    "Inventory_Snapshots": 731000,
+    "Demand_Observations": 731000,
+    "DSS_Assessments": 146766,
+    "Decision_Records": 0
+  },
+  "numeric_absolute_tolerance": 1e-06,
+  "sampling": "Deterministic sample of up to sample-limit * 5 item-location pairs, seed 84735; inventory transitions checked only if adjustment convention supports it",
+  "rules": [
+    {
+      "rule_id": "VAL-01",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "Schema \u00a72",
+      "tables": [
+        "Suppliers",
+        "Items",
+        "Locations",
+        "Purchase_Orders",
+        "Inventory_Snapshots",
+        "Demand_Observations",
+        "DSS_Assessments",
+        "Decision_Records"
+      ],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Approved tables and columns",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-02",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "S02",
+      "tables": [
+        "Suppliers",
+        "Items",
+        "Locations",
+        "Purchase_Orders",
+        "Inventory_Snapshots",
+        "Demand_Observations",
+        "DSS_Assessments",
+        "Decision_Records"
+      ],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "PK uniqueness and non-null",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-03",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "S03",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Foreign-key referential integrity",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-04",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "S02/S05",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Composite grain uniqueness",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-05",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "S07",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Required vs nullable fields",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-06",
+      "classification": "Mandatory",
+      "status": "NOT_EVALUABLE",
+      "source": "S06",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "Boolean values checked without errors; approved categorical vocabularies not supplied in metadata",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-07",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "S01/V01",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Master counts",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-08",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "D01",
+      "tables": [
+        "Demand_Observations"
+      ],
+      "records_checked": 731000,
+      "violations_count": 0,
+      "details": "Complete item-location-day coverage",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-09",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "D03",
+      "tables": [
+        "Inventory_Snapshots"
+      ],
+      "records_checked": 731000,
+      "violations_count": 0,
+      "details": "Complete item-location-day coverage",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-10",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "Decision 1",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Configured inclusive historical calendar",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-11",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "T01/D07",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Weekly alignment plus final review; weekly dates with no eligible POs may have no assessments",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-12",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "P02",
+      "tables": [],
+      "records_checked": 30575,
+      "violations_count": 0,
+      "details": "PO <= promised date",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-13",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "P02/P07",
+      "tables": [],
+      "records_checked": 30575,
+      "violations_count": 0,
+      "details": "Status and delivery chronology",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-14",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "P03",
+      "tables": [],
+      "records_checked": 30575,
+      "violations_count": 0,
+      "details": "Quantity and cost bounds",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-15",
+      "classification": "Conditional",
+      "status": "NOT_APPLICABLE",
+      "source": "P04/P06",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "Derived late flags/days are not materialized in the approved eight-table schema",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-16",
+      "classification": "Conditional",
+      "status": "NOT_EVALUABLE",
+      "source": "P08/D05",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "PO receipt identity can be checked in VAL-18; receipt double-count requires reconstructible stock flow",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-17",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "D01/D03",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Nonnegative finite daily values",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-18",
+      "classification": "Conditional",
+      "status": "NOT_EVALUABLE",
+      "source": "D04/V05",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "No documented zero-adjustment convention; cannot distinguish stock imbalance from legitimate adjustments",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-19",
+      "classification": "Conditional",
+      "status": "NOT_EVALUABLE",
+      "source": "D05",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "No independently stored receipt/fulfillment ledger; historical receipt timing cannot be independently established beyond conditional VAL-18",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-20",
+      "classification": "Conditional",
+      "status": "NOT_APPLICABLE",
+      "source": "D07",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "30-day mean is not a stored assessment field; review demand history is checked for sufficiency under VAL-22, but generator-derived mean cannot be compared",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-21",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "D01/D03",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Zero is valid; NULL is not",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-22",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "T01",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Point-in-time eligibility",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-23",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C01",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Exactly 3,5,7 for each assessed PO-review",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-24",
+      "classification": "Conditional",
+      "status": "NOT_EVALUABLE",
+      "source": "T03",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "Point-in-time feature timestamps are not stored in the eight tables; scenario input replay not available",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-25",
+      "classification": "Conditional",
+      "status": "NOT_APPLICABLE",
+      "source": "T02",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "90-day rolling supplier feature values/provenance are not stored in the eight tables",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-26",
+      "classification": "Conditional",
+      "status": "NOT_APPLICABLE",
+      "source": "T04/T05",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "Model training partitions and label maturity are outside pre-model database; no model artifacts provided",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-27",
+      "classification": "Conditional",
+      "status": "NOT_EVALUABLE",
+      "source": "C02",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "Stored scenario metrics do not prove identical starting inputs or common replay horizon",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-28",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C03/C04",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Scenario metric check 28",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-29",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C03",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Scenario metric check 29",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-30",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C04",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Scenario metric check 30",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-31",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C08",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Scenario metric check 31",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-32",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C05/C06",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Scenario metric check 32",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-33",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "C02/C07",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Scenario metric check 33",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-34",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "C07",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Scenario metric check 34",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-35",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "MR-01",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Screening rule 35",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-36",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "MR-02",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Screening rule 36",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-37",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "\u00a79A",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Screening rule 37",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-38",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "\u00a79A",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Screening rule 38",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-39",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "\u00a79A",
+      "tables": [],
+      "records_checked": 48922,
+      "violations_count": 0,
+      "details": "Screening rule 39",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-40",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "\u00a79A activation",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Screening activation and row-level version",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-41",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "R01/R02",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "No model inference: probabilities NULL",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-42",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "R03",
+      "tables": [],
+      "records_checked": 146766,
+      "violations_count": 0,
+      "details": "Assessment criticality",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-43",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "R06/S05",
+      "tables": [],
+      "records_checked": 0,
+      "violations_count": 0,
+      "details": "Initial decision table must be empty",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-44",
+      "classification": "Diagnostic",
+      "status": "PASS",
+      "source": "M01\u2013M03/V08",
+      "tables": [],
+      "records_checked": 30575,
+      "violations_count": 0,
+      "details": "{\"suppliers_with_completed_orders\": 100, \"supplier_late_rates\": {\"54\": 0.1274, \"77\": 0.2887, \"13\": 0.3062, \"32\": 0.1227, \"37\": 0.1064, \"14\": 0.2486, \"38\": 0.2675, \"44\": 0.3164, \"29\": 0.2214, \"8\": 0.3448, \"40\": 0.25, \"35\": 0.3348, \"2\": 0.1711, \"93\": 0.3246, \"90\": 0.1163, \"21\": 0.0949, \"98\": 0.1432, \"45\": 0.1395, \"52\": 0.1809, \"72\": 0.3095, \"10\": 0.2044, \"48\": 0.2081, \"91\": 0.1072, \"43\": 0.289, \"89\": 0.1638, \"94\": 0.2013, \"67\": 0.2194, \"79\": 0.2736, \"31\": 0.3412, \"57\": 0.1734, \"80\": 0.3241, \"11\": 0.3458, \"73\": 0.3126, \"62\": 0.3159, \"27\": 0.2147, \"88\": 0.3068, \"96\": 0.375, \"39\": 0.0894, \"59\": 0.2562, \"26\": 0.3333, \"17\": 0.3756, \"3\": 0.2702, \"74\": 0.1069, \"34\": 0.1694, \"64\": 0.2162, \"53\": 0.3075, \"70\": 0.3361, \"85\": 0.1379, \"65\": 0.1855, \"58\": 0.3433, \"100\": 0.0621, \"36\": 0.3, \"49\": 0.2769, \"87\": 0.1398, \"18\": 0.21, \"22\": 0.2624, \"12\": 0.1429, \"15\": 0.1929, \"75\": 0.1495, \"84\": 0.1429, \"42\": 0.2194, \"4\": 0.1458, \"5\": 0.2783, \"30\": 0.1978, \"46\": 0.1671, \"97\": 0.184, \"81\": 0.051, \"69\": 0.3427, \"51\": 0.1877, \"7\": 0.1053, \"92\": 0.2758, \"83\": 0.2401, \"71\": 0.2846, \"86\": 0.0958, \"63\": 0.2763, \"24\": 0.2126, \"55\": 0.2183, \"78\": 0.1442, \"20\": 0.0985, \"23\": 0.1404, \"68\": 0.2796, \"50\": 0.0699, \"33\": 0.1959, \"82\": 0.2047, \"41\": 0.1699, \"9\": 0.2008, \"28\": 0.2094, \"76\": 0.3321, \"47\": 0.1652, \"6\": 0.2199, \"66\": 0.0819, \"25\": 0.0615, \"60\": 0.3966, \"19\": 0.2569, \"16\": 0.2326, \"95\": 0.142, \"56\": 0.1302, \"61\": 0.2317, \"99\": 0.3051, \"1\": 0.2059}}",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-45",
+      "classification": "Diagnostic",
+      "status": "PASS",
+      "source": "D02/D06/V08",
+      "tables": [],
+      "records_checked": 1462000,
+      "violations_count": 0,
+      "details": "{\"demand_count\": 731000, \"demand_mean\": 6.794140902872777, \"demand_std\": 9.582000960924962, \"zero_demand_fraction\": 0.10279480164158687, \"zero_inventory_fraction\": 0.08100683994528043}",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-46",
+      "classification": "Conditional",
+      "status": "NOT_APPLICABLE",
+      "source": "V09",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": null,
+      "details": "A matching second generator run with identical configuration/dependencies was not supplied",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-47",
+      "classification": "Conditional",
+      "status": "PASS",
+      "source": "Decision 8",
+      "tables": [],
+      "records_checked": 1639646,
+      "violations_count": 0,
+      "details": "SQLite to CSV row/value agreement",
+      "examples": []
+    },
+    {
+      "rule_id": "VAL-48",
+      "classification": "Mandatory",
+      "status": "PASS",
+      "source": "Decision 1/V10",
+      "tables": [],
+      "records_checked": null,
+      "violations_count": 0,
+      "details": "Generation metadata and synthetic provenance",
+      "examples": []
+    }
+  ],
+  "limitations": [
+    "Independent scenario replay requires point-in-time inputs not stored in eight-table schema.",
+    "Historical receipt attribution cannot be proved without reconstructible movement evidence.",
+    "Statistical summaries are diagnostics, not real-world fidelity evidence."
+  ]
+}

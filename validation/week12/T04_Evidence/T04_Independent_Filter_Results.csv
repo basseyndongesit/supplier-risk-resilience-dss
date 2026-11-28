@@ -1,0 +1,65 @@
+review_date,screening,supplier,item,expected_count,application_count,missing_ids,extra_ids,result
+2026-10-09,All,All,All,453,453,,,PASS
+2026-10-09,All,Synthetic Supplier 009,All,3,3,,,PASS
+2026-10-09,All,All,Synthetic Clinical Equipment Parts Item 049,2,2,,,PASS
+2026-10-09,All,Synthetic Supplier 023,Synthetic Medical Consumables Item 197,2,2,,,PASS
+2026-10-09,Flagged,All,All,130,130,,,PASS
+2026-10-09,Flagged,Synthetic Supplier 010,All,1,1,,,PASS
+2026-10-09,Flagged,All,Synthetic Clinical Equipment Parts Item 098,1,1,,,PASS
+2026-10-09,Flagged,Synthetic Supplier 027,Synthetic Medical Consumables Item 015,1,1,,,PASS
+2026-10-09,Not flagged,All,All,323,323,,,PASS
+2026-10-09,Not flagged,Synthetic Supplier 010,All,2,2,,,PASS
+2026-10-09,Not flagged,All,Synthetic Clinical Equipment Parts Item 049,1,1,,,PASS
+2026-10-09,Not flagged,Synthetic Supplier 025,Synthetic Surgical Supplies Item 094,4,4,,,PASS
+2026-10-09,Undetermined,All,All,0,0,,,PASS
+2026-10-09,Undetermined,All,All,0,0,,,PASS
+2026-10-09,Undetermined,All,All,0,0,,,PASS
+2026-10-09,Undetermined,All,All,0,0,,,PASS
+2026-02-19,All,All,All,498,498,,,PASS
+2026-02-19,All,Synthetic Supplier 045,All,4,4,,,PASS
+2026-02-19,All,All,Synthetic Diagnostic Supplies Item 109,2,2,,,PASS
+2026-02-19,All,Synthetic Supplier 059,Synthetic PPE Item 114,2,2,,,PASS
+2026-02-19,Flagged,All,All,127,127,,,PASS
+2026-02-19,Flagged,Synthetic Supplier 074,All,2,2,,,PASS
+2026-02-19,Flagged,All,Synthetic Medical Consumables Item 050,1,1,,,PASS
+2026-02-19,Flagged,Synthetic Supplier 095,Synthetic PPE Item 107,1,1,,,PASS
+2026-02-19,Not flagged,All,All,371,371,,,PASS
+2026-02-19,Not flagged,Synthetic Supplier 049,All,8,8,,,PASS
+2026-02-19,Not flagged,All,Synthetic Diagnostic Supplies Item 130,3,3,,,PASS
+2026-02-19,Not flagged,Synthetic Supplier 063,Synthetic Surgical Supplies Item 108,4,4,,,PASS
+2026-02-19,Undetermined,All,All,0,0,,,PASS
+2026-02-19,Undetermined,All,All,0,0,,,PASS
+2026-02-19,Undetermined,All,All,0,0,,,PASS
+2026-02-19,Undetermined,All,All,0,0,,,PASS
+2025-06-26,All,All,All,466,466,,,PASS
+2025-06-26,All,Synthetic Supplier 084,All,2,2,,,PASS
+2025-06-26,All,All,Synthetic Facilities Supplies Item 188,3,3,,,PASS
+2025-06-26,All,Synthetic Supplier 098,Synthetic Facilities Supplies Item 076,2,2,,,PASS
+2025-06-26,Flagged,All,All,166,166,,,PASS
+2025-06-26,Flagged,Synthetic Supplier 011,All,1,1,,,PASS
+2025-06-26,Flagged,All,Synthetic PPE Item 184,1,1,,,PASS
+2025-06-26,Flagged,Synthetic Supplier 029,Synthetic Medical Consumables Item 141,1,1,,,PASS
+2025-06-26,Not flagged,All,All,300,300,,,PASS
+2025-06-26,Not flagged,Synthetic Supplier 089,All,3,3,,,PASS
+2025-06-26,Not flagged,All,Synthetic Medical Consumables Item 078,1,1,,,PASS
+2025-06-26,Not flagged,Synthetic Supplier 007,Synthetic Medical Consumables Item 071,1,1,,,PASS
+2025-06-26,Undetermined,All,All,0,0,,,PASS
+2025-06-26,Undetermined,All,All,0,0,,,PASS
+2025-06-26,Undetermined,All,All,0,0,,,PASS
+2025-06-26,Undetermined,All,All,0,0,,,PASS
+2024-11-07,All,All,All,440,440,,,PASS
+2024-11-07,All,Synthetic Supplier 013,All,10,10,,,PASS
+2024-11-07,All,All,Synthetic PPE Item 030,3,3,,,PASS
+2024-11-07,All,Synthetic Supplier 028,Synthetic Pharmacy Supplies Item 194,1,1,,,PASS
+2024-11-07,Flagged,All,All,322,322,,,PASS
+2024-11-07,Flagged,Synthetic Supplier 028,All,9,9,,,PASS
+2024-11-07,Flagged,All,Synthetic PPE Item 170,2,2,,,PASS
+2024-11-07,Flagged,Synthetic Supplier 043,Synthetic Pharmacy Supplies Item 124,2,2,,,PASS
+2024-11-07,Not flagged,All,All,118,118,,,PASS
+2024-11-07,Not flagged,Synthetic Supplier 065,All,2,2,,,PASS
+2024-11-07,Not flagged,All,Synthetic Diagnostic Supplies Item 004,2,2,,,PASS
+2024-11-07,Not flagged,Synthetic Supplier 088,Synthetic Medical Consumables Item 015,1,1,,,PASS
+2024-11-07,Undetermined,All,All,0,0,,,PASS
+2024-11-07,Undetermined,All,All,0,0,,,PASS
+2024-11-07,Undetermined,All,All,0,0,,,PASS
+2024-11-07,Undetermined,All,All,0,0,,,PASS

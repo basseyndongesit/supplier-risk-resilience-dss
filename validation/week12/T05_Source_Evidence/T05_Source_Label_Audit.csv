@@ -1,0 +1,12 @@
+Source module,Approx line,Finding,Disposition
+app.py,199,Predictive ranking states rankings are not MR-01/MR-02 flags,PASS
+app.py,225,Separate columns for predicted late probability and management review (rules),PASS
+app.py,234,Explicit no causal effects and uncalibrated model warning,PASS
+app.py,160,MR-01 and MR-02 logic explained,PASS
+app.py,161,"Flag requests human attention, not automatic intervention",PASS
+w11_dashboard.py,109,Model score explicitly not calibrated event probability,PASS
+w11_dashboard.py,118,Business narrative distinguishes operational flag from model score,PASS
+w11_whatif.py,72,Sensitivity scenario explicitly not causal,PASS
+w11_model_evidence.py,78,Probabilities not fully calibrated,PASS
+app.py,123,"Supplier Details says probability unavailable until model deployed, despite separate predictive ranking being available; contextual inconsistency",REVIEW
+app.py,211,"Highest predicted risk shown as percentage, with caveat farther below; possible overinterpretation",REVIEW

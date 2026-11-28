@@ -1,14 +1,25 @@
-Project: Supplier Risk Decision Support System (DSS)
-Submission: Week 12–13 Validation Deliverables
+# Group Contribution Summary
 
-Dawood Basheer Mohammed
-Primary responsibilities: Requirements and Documentation
-Dawood was primarily responsible for defining and organizing the project requirements and preparing the supporting documentation. His contributions focused on ensuring that the DSS requirements, project objectives, and written deliverables were clearly communicated and documented.
+**Project:** Supplier Risk and Resilience Decision Support System for Healthcare Procurement
 
-Ndongesit Bassey
-Primary responsibilities: Testing, Evidence, and Application Changes
-Ndongesit was primarily responsible for conducting validation tests, collecting and organizing supporting evidence, and implementing application changes based on validation findings. His contributions included verifying DSS functionality, examining test results, documenting limitations, and making improvements to the application to support the project's requirements.
+**Submission:** Final Research Project – Week 15
 
-Collaborative Contribution
-Both group members contributed to the overall development and validation of the Supplier Risk DSS, including reviewing project progress, discussing findings, and preparing the final demonstration.
-The division of responsibilities reflects each member's primary areas of contribution.
+## Dawood Basheer Mohammed
+
+- Contributed to defining the research objectives, project requirements, scope and DSS functionality.
+- Contributed to the development and refinement of the Streamlit interface, particularly the transition from a multi-screen application to a more streamlined three-screen design.
+- Contributed to organizing the decision-support workflow and improving the presentation of information to support usability.
+- Prepared and reviewed supporting project documentation and research deliverables.
+
+## Ndongesit Bassey
+
+- Contributed to the development and refinement of the analytical components and predictive functionality of the DSS.
+- Conducted functional testing, data validation and model performance evaluation.
+- Implemented application improvements based on validation findings and user feedback.
+- Consolidated technical evidence, reproducibility materials and research artifacts within the GitHub repository.
+
+## Collaborative Contributions
+
+Both group members contributed to research planning, methodological discussions, DSS development, interpretation of analytical findings, preparation of demonstration materials and completion of the final research report.
+
+The project was developed through continuous collaboration, with responsibilities distributed according to each member's strengths and the requirements of different project stages.

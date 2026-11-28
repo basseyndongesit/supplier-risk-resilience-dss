@@ -214,3 +214,29 @@ Week 12 validation included fresh-clone execution, automated checks, browser tes
 - Importance and local contributions are noncausal and may vary with correlated features and the selected explanation reference.
 - Previously documented limitations in receipt timing/attribution, feature provenance, and uncertainty coverage remain.
 - Human decisions are recorded separately in a local companion database (`decision_records_local.db`) created at runtime. **Do not publish that database** or real decision records.
+
+
+## Original data generation and independent validation
+
+The original synthetic-data generator, approved specifications,
+independent validator and historical validation reports are available in:
+
+- [Data generation and validation guide](data_generation/README.md)
+- [Original generator](data_generation/generate_supplier_risk.py)
+- [Independent database validator](data_generation/supplier_risk_validator_v1_2.py)
+- [Generation metadata and original validation reports](data_generation/supplier_risk_output/)
+- [Approved data generation specification](data_generation/Supplier_Risk_DSS_Data_Generation_Rules_APPROVED_v1_1.md)
+- [Database validation specification](data_generation/Supplier_Risk_DSS_Database_Validation_Rules_Specification_v1_0.md)
+- [Historical MVP source](archive/original_mvp/)
+
+The approved database and frozen models remain authoritative for
+the final prototype. Regeneration and retraining are optional.
+
+Additional recovered functional evidence:
+
+- [T02 batch validation](validation/week12/T02_Evidence/)
+- [T04 independent filter validation](validation/week12/T04_Evidence/)
+- [T05 source-label audit](validation/week12/T05_Source_Evidence/)
+- [T08 simulator validation](validation/week12/T08_Evidence/)
+
+See the reproducibility guide for optional analytical reproduction.

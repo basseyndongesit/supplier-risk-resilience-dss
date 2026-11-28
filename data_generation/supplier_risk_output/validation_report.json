@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "checks": {
+    "master_counts": true,
+    "daily_full_coverage": true,
+    "sqlite_foreign_keys_enabled": true,
+    "no_foreign_key_violations": true,
+    "no_sqlite_integrity_violations": true,
+    "no_invalid_po_dates": true,
+    "no_invalid_open_status": true,
+    "no_negative_daily_values": true,
+    "no_fabricated_probabilities": true,
+    "no_fabricated_decisions": true,
+    "screening_unit_tests": true,
+    "three_scenarios_per_po_review": true,
+    "scenario_alias_consistent": true,
+    "no_negative_exposure": true,
+    "screening_consistent_across_scenarios": true,
+    "assessment_window_valid": true,
+    "no_incorrect_cost": true,
+    "sampled_inventory_reconciliation": true,
+    "sampled_scenario_algebra": true,
+    "sampled_delay_monotonicity": true,
+    "csv_row_counts_match_sqlite": true
+  },
+  "table_counts": {
+    "Suppliers": 100,
+    "Items": 200,
+    "Locations": 5,
+    "Purchase_Orders": 30575,
+    "Inventory_Snapshots": 731000,
+    "Demand_Observations": 731000,
+    "DSS_Assessments": 146766,
+    "Decision_Records": 0
+  },
+  "csv_counts": {
+    "Suppliers": 100,
+    "Items": 200,
+    "Locations": 5,
+    "Purchase_Orders": 30575,
+    "Inventory_Snapshots": 731000,
+    "Demand_Observations": 731000,
+    "DSS_Assessments": 146766,
+    "Decision_Records": 0
+  },
+  "statistics": {
+    "delivered_po_count": 30061,
+    "open_po_count": 514,
+    "historical_review_dates": 102,
+    "review_dates_with_eligible_pos": 102,
+    "assessed_po_review_pairs": 48922,
+    "screening_flags_per_po_review": {
+      "1": 16727,
+      "0": 32195
+    },
+    "suppliers_with_5plus_deliveries": 100,
+    "supplier_late_rate_min": 0.051,
+    "supplier_late_rate_max": 0.3966,
+    "zero_demand_observations": 75143,
+    "zero_inventory_observations": 59216,
+    "sampled_inventory_transitions": 750,
+    "sampled_inventory_mismatches": 0,
+    "sampled_scenario_monotonicity_violations": 0
+  },
+  "screening_tests": {
+    "MR01": true,
+    "MR02": true,
+    "both": true,
+    "neither": true,
+    "missing": true,
+    "positive despite missing": true,
+    "invalid baseline": true,
+    "invalid scenario": true
+  },
+  "runtime_seconds": 302.73,
+  "limitations": [
+    "No real healthcare operational records were used.",
+    "Statistical plausibility is not external validation.",
+    "Supplier, demand, price, and receipt distributions are synthetic assumptions.",
+    "No trained model probabilities or human decisions are generated."
+  ]
+}

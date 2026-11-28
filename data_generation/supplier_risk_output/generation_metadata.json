@@ -1,0 +1,1654 @@
+{
+  "synthetic_data_only": true,
+  "not_HCA_operational_data": true,
+  "generator_version": "1.0.0",
+  "specification_version": "1.1",
+  "screening_rule_version": "1.0",
+  "screening_activation_tests": {
+    "MR01": true,
+    "MR02": true,
+    "both": true,
+    "neither": true,
+    "missing": true,
+    "positive despite missing": true,
+    "invalid baseline": true,
+    "invalid scenario": true
+  },
+  "configuration": {
+    "suppliers": 100,
+    "items": 200,
+    "locations": 5,
+    "history_months": 24,
+    "as_of_date": "2026-10-09",
+    "seed": 84735,
+    "output_dir": "supplier_risk_output"
+  },
+  "historical_start_inclusive": "2024-10-09",
+  "historical_end_inclusive": "2026-10-09",
+  "historical_calendar_days": 731,
+  "review_convention": "First review at historical start +29 days, then every 7 days; final as_of_date included. End-of-day demand/inventory known at T.",
+  "inventory_convention": "Daily snapshot after receipts then fulfilled demand; receipts before consumption.",
+  "scenario_convention": "From end of review date through 7 days after assessed PO promised date, inclusive of end date; other known open POs assumed on-time if not already overdue; assessed PO timing changes only.",
+  "missing_value_convention": "SQL NULL exported as blank CSV, never interpreted as zero.",
+  "cost_convention": "Emergency prices synthetic; additional emergency cost = incremental unmet units * nonnegative premium.",
+  "model_convention": "No trained model inference; predicted probability remains NULL.",
+  "decision_convention": "No fabricated human decisions; Decision_Records empty.",
+  "dependencies": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "sqlite": "3.50.4"
+  },
+  "supplier_latent_profiles": {
+    "1": {
+      "late_base": 0.14442790970132022,
+      "lead": 14,
+      "disruption_start": 283,
+      "disruption_length": 21,
+      "recovery_length": 42
+    },
+    "2": {
+      "late_base": 0.1301485574735594,
+      "lead": 20,
+      "disruption_start": 443,
+      "disruption_length": 55,
+      "recovery_length": 25
+    },
+    "3": {
+      "late_base": 0.2979328579711241,
+      "lead": 12,
+      "disruption_start": 390,
+      "disruption_length": 25,
+      "recovery_length": 26
+    },
+    "4": {
+      "late_base": 0.1425392509790281,
+      "lead": 20,
+      "disruption_start": 518,
+      "disruption_length": 37,
+      "recovery_length": 15
+    },
+    "5": {
+      "late_base": 0.23683378162095298,
+      "lead": 15,
+      "disruption_start": 234,
+      "disruption_length": 23,
+      "recovery_length": 29
+    },
+    "6": {
+      "late_base": 0.22142240127348028,
+      "lead": 8,
+      "disruption_start": 444,
+      "disruption_length": 64,
+      "recovery_length": 38
+    },
+    "7": {
+      "late_base": 0.08327239244277077,
+      "lead": 15,
+      "disruption_start": 251,
+      "disruption_length": 29,
+      "recovery_length": 43
+    },
+    "8": {
+      "late_base": 0.2998677476231808,
+      "lead": 17,
+      "disruption_start": 246,
+      "disruption_length": 43,
+      "recovery_length": 49
+    },
+    "9": {
+      "late_base": 0.20516242187690417,
+      "lead": 5,
+      "disruption_start": 565,
+      "disruption_length": 58,
+      "recovery_length": 28
+    },
+    "10": {
+      "late_base": 0.15689923635413533,
+      "lead": 15,
+      "disruption_start": 351,
+      "disruption_length": 55,
+      "recovery_length": 22
+    },
+    "11": {
+      "late_base": 0.3115265160920383,
+      "lead": 14,
+      "disruption_start": 172,
+      "disruption_length": 64,
+      "recovery_length": 45
+    },
+    "12": {
+      "late_base": 0.08995715972551009,
+      "lead": 8,
+      "disruption_start": 46,
+      "disruption_length": 48,
+      "recovery_length": 25
+    },
+    "13": {
+      "late_base": 0.3196207296053336,
+      "lead": 19,
+      "disruption_start": 276,
+      "disruption_length": 33,
+      "recovery_length": 41
+    },
+    "14": {
+      "late_base": 0.2325824381893704,
+      "lead": 17,
+      "disruption_start": 176,
+      "disruption_length": 44,
+      "recovery_length": 25
+    },
+    "15": {
+      "late_base": 0.13888491561871497,
+      "lead": 10,
+      "disruption_start": 570,
+      "disruption_length": 38,
+      "recovery_length": 46
+    },
+    "16": {
+      "late_base": 0.19616360485711695,
+      "lead": 15,
+      "disruption_start": 241,
+      "disruption_length": 20,
+      "recovery_length": 42
+    },
+    "17": {
+      "late_base": 0.3013165256230851,
+      "lead": 5,
+      "disruption_start": 588,
+      "disruption_length": 44,
+      "recovery_length": 35
+    },
+    "18": {
+      "late_base": 0.165003401792536,
+      "lead": 8,
+      "disruption_start": 89,
+      "disruption_length": 57,
+      "recovery_length": 46
+    },
+    "19": {
+      "late_base": 0.1824245969048648,
+      "lead": 18,
+      "disruption_start": 413,
+      "disruption_length": 39,
+      "recovery_length": 27
+    },
+    "20": {
+      "late_base": 0.08673122262607524,
+      "lead": 11,
+      "disruption_start": 526,
+      "disruption_length": 63,
+      "recovery_length": 45
+    },
+    "21": {
+      "late_base": 0.07283849978530466,
+      "lead": 9,
+      "disruption_start": 278,
+      "disruption_length": 55,
+      "recovery_length": 27
+    },
+    "22": {
+      "late_base": 0.218838890079509,
+      "lead": 6,
+      "disruption_start": 143,
+      "disruption_length": 60,
+      "recovery_length": 47
+    },
+    "23": {
+      "late_base": 0.076870572244872,
+      "lead": 16,
+      "disruption_start": 589,
+      "disruption_length": 55,
+      "recovery_length": 42
+    },
+    "24": {
+      "late_base": 0.2272189030955973,
+      "lead": 8,
+      "disruption_start": 398,
+      "disruption_length": 38,
+      "recovery_length": 23
+    },
+    "25": {
+      "late_base": 0.04291756995978059,
+      "lead": 14,
+      "disruption_start": 152,
+      "disruption_length": 31,
+      "recovery_length": 25
+    },
+    "26": {
+      "late_base": 0.30823863280778396,
+      "lead": 14,
+      "disruption_start": 181,
+      "disruption_length": 63,
+      "recovery_length": 24
+    },
+    "27": {
+      "late_base": 0.21925910307567492,
+      "lead": 9,
+      "disruption_start": 410,
+      "disruption_length": 62,
+      "recovery_length": 28
+    },
+    "28": {
+      "late_base": 0.1820714704310817,
+      "lead": 19,
+      "disruption_start": 338,
+      "disruption_length": 44,
+      "recovery_length": 25
+    },
+    "29": {
+      "late_base": 0.16679048697588814,
+      "lead": 11,
+      "disruption_start": 287,
+      "disruption_length": 52,
+      "recovery_length": 43
+    },
+    "30": {
+      "late_base": 0.17211324665431948,
+      "lead": 20,
+      "disruption_start": 222,
+      "disruption_length": 43,
+      "recovery_length": 32
+    },
+    "31": {
+      "late_base": 0.3021308995933294,
+      "lead": 10,
+      "disruption_start": 443,
+      "disruption_length": 62,
+      "recovery_length": 19
+    },
+    "32": {
+      "late_base": 0.0825933030148093,
+      "lead": 7,
+      "disruption_start": 485,
+      "disruption_length": 30,
+      "recovery_length": 28
+    },
+    "33": {
+      "late_base": 0.15443785761622203,
+      "lead": 7,
+      "disruption_start": 521,
+      "disruption_length": 30,
+      "recovery_length": 32
+    },
+    "34": {
+      "late_base": 0.16989924472098752,
+      "lead": 13,
+      "disruption_start": 484,
+      "disruption_length": 50,
+      "recovery_length": 30
+    },
+    "35": {
+      "late_base": 0.3020597972913134,
+      "lead": 9,
+      "disruption_start": 214,
+      "disruption_length": 55,
+      "recovery_length": 42
+    },
+    "36": {
+      "late_base": 0.26693935061596064,
+      "lead": 15,
+      "disruption_start": 418,
+      "disruption_length": 42,
+      "recovery_length": 45
+    },
+    "37": {
+      "late_base": 0.09798263002256288,
+      "lead": 13,
+      "disruption_start": 576,
+      "disruption_length": 34,
+      "recovery_length": 49
+    },
+    "38": {
+      "late_base": 0.1907600083016918,
+      "lead": 16,
+      "disruption_start": 606,
+      "disruption_length": 57,
+      "recovery_length": 16
+    },
+    "39": {
+      "late_base": 0.0661585811481485,
+      "lead": 11,
+      "disruption_start": 521,
+      "disruption_length": 48,
+      "recovery_length": 20
+    },
+    "40": {
+      "late_base": 0.2355616105405414,
+      "lead": 15,
+      "disruption_start": 537,
+      "disruption_length": 43,
+      "recovery_length": 37
+    },
+    "41": {
+      "late_base": 0.13438724391334575,
+      "lead": 12,
+      "disruption_start": 579,
+      "disruption_length": 56,
+      "recovery_length": 49
+    },
+    "42": {
+      "late_base": 0.22384250917569065,
+      "lead": 14,
+      "disruption_start": 75,
+      "disruption_length": 49,
+      "recovery_length": 45
+    },
+    "43": {
+      "late_base": 0.2546138607203511,
+      "lead": 20,
+      "disruption_start": 432,
+      "disruption_length": 47,
+      "recovery_length": 26
+    },
+    "44": {
+      "late_base": 0.2926826514657155,
+      "lead": 9,
+      "disruption_start": 185,
+      "disruption_length": 48,
+      "recovery_length": 23
+    },
+    "45": {
+      "late_base": 0.09132842119420775,
+      "lead": 12,
+      "disruption_start": 307,
+      "disruption_length": 50,
+      "recovery_length": 16
+    },
+    "46": {
+      "late_base": 0.15487696260229494,
+      "lead": 7,
+      "disruption_start": 264,
+      "disruption_length": 24,
+      "recovery_length": 29
+    },
+    "47": {
+      "late_base": 0.1377359353258017,
+      "lead": 16,
+      "disruption_start": 426,
+      "disruption_length": 37,
+      "recovery_length": 29
+    },
+    "48": {
+      "late_base": 0.20593930060627524,
+      "lead": 20,
+      "disruption_start": 225,
+      "disruption_length": 37,
+      "recovery_length": 50
+    },
+    "49": {
+      "late_base": 0.2694212838047123,
+      "lead": 19,
+      "disruption_start": 128,
+      "disruption_length": 42,
+      "recovery_length": 15
+    },
+    "50": {
+      "late_base": 0.047155766026255416,
+      "lead": 6,
+      "disruption_start": 342,
+      "disruption_length": 45,
+      "recovery_length": 21
+    },
+    "51": {
+      "late_base": 0.13598905700052094,
+      "lead": 9,
+      "disruption_start": 607,
+      "disruption_length": 56,
+      "recovery_length": 45
+    },
+    "52": {
+      "late_base": 0.1879846094545096,
+      "lead": 15,
+      "disruption_start": 112,
+      "disruption_length": 41,
+      "recovery_length": 40
+    },
+    "53": {
+      "late_base": 0.2965209962597074,
+      "lead": 19,
+      "disruption_start": 141,
+      "disruption_length": 43,
+      "recovery_length": 34
+    },
+    "54": {
+      "late_base": 0.14006467253118415,
+      "lead": 6,
+      "disruption_start": 304,
+      "disruption_length": 22,
+      "recovery_length": 21
+    },
+    "55": {
+      "late_base": 0.1865197967713285,
+      "lead": 8,
+      "disruption_start": 354,
+      "disruption_length": 29,
+      "recovery_length": 15
+    },
+    "56": {
+      "late_base": 0.09645169206645951,
+      "lead": 5,
+      "disruption_start": 558,
+      "disruption_length": 22,
+      "recovery_length": 16
+    },
+    "57": {
+      "late_base": 0.13452720465006673,
+      "lead": 17,
+      "disruption_start": 213,
+      "disruption_length": 55,
+      "recovery_length": 48
+    },
+    "58": {
+      "late_base": 0.31727210872124256,
+      "lead": 13,
+      "disruption_start": 85,
+      "disruption_length": 43,
+      "recovery_length": 43
+    },
+    "59": {
+      "late_base": 0.2058264041195628,
+      "lead": 11,
+      "disruption_start": 330,
+      "disruption_length": 42,
+      "recovery_length": 49
+    },
+    "60": {
+      "late_base": 0.2748017503688336,
+      "lead": 14,
+      "disruption_start": 414,
+      "disruption_length": 59,
+      "recovery_length": 22
+    },
+    "61": {
+      "late_base": 0.2626172644113779,
+      "lead": 15,
+      "disruption_start": 269,
+      "disruption_length": 34,
+      "recovery_length": 19
+    },
+    "62": {
+      "late_base": 0.29309776055751824,
+      "lead": 11,
+      "disruption_start": 107,
+      "disruption_length": 53,
+      "recovery_length": 25
+    },
+    "63": {
+      "late_base": 0.27629745165397385,
+      "lead": 20,
+      "disruption_start": 368,
+      "disruption_length": 59,
+      "recovery_length": 47
+    },
+    "64": {
+      "late_base": 0.16448555501720982,
+      "lead": 7,
+      "disruption_start": 318,
+      "disruption_length": 57,
+      "recovery_length": 45
+    },
+    "65": {
+      "late_base": 0.14214348221881506,
+      "lead": 18,
+      "disruption_start": 262,
+      "disruption_length": 64,
+      "recovery_length": 20
+    },
+    "66": {
+      "late_base": 0.04439644666693484,
+      "lead": 15,
+      "disruption_start": 227,
+      "disruption_length": 54,
+      "recovery_length": 21
+    },
+    "67": {
+      "late_base": 0.16363718303993763,
+      "lead": 15,
+      "disruption_start": 439,
+      "disruption_length": 21,
+      "recovery_length": 32
+    },
+    "68": {
+      "late_base": 0.23288372232416552,
+      "lead": 18,
+      "disruption_start": 181,
+      "disruption_length": 53,
+      "recovery_length": 49
+    },
+    "69": {
+      "late_base": 0.3178053105285833,
+      "lead": 13,
+      "disruption_start": 157,
+      "disruption_length": 31,
+      "recovery_length": 44
+    },
+    "70": {
+      "late_base": 0.31065147717157804,
+      "lead": 8,
+      "disruption_start": 216,
+      "disruption_length": 48,
+      "recovery_length": 27
+    },
+    "71": {
+      "late_base": 0.24982634391809097,
+      "lead": 17,
+      "disruption_start": 123,
+      "disruption_length": 25,
+      "recovery_length": 17
+    },
+    "72": {
+      "late_base": 0.24668324094111585,
+      "lead": 19,
+      "disruption_start": 273,
+      "disruption_length": 27,
+      "recovery_length": 33
+    },
+    "73": {
+      "late_base": 0.28832114950728505,
+      "lead": 5,
+      "disruption_start": 270,
+      "disruption_length": 47,
+      "recovery_length": 46
+    },
+    "74": {
+      "late_base": 0.0813643675009799,
+      "lead": 12,
+      "disruption_start": 293,
+      "disruption_length": 50,
+      "recovery_length": 25
+    },
+    "75": {
+      "late_base": 0.14306859765407606,
+      "lead": 18,
+      "disruption_start": 190,
+      "disruption_length": 35,
+      "recovery_length": 37
+    },
+    "76": {
+      "late_base": 0.31227227841496896,
+      "lead": 19,
+      "disruption_start": 519,
+      "disruption_length": 26,
+      "recovery_length": 32
+    },
+    "77": {
+      "late_base": 0.2189430903315912,
+      "lead": 12,
+      "disruption_start": 45,
+      "disruption_length": 56,
+      "recovery_length": 50
+    },
+    "78": {
+      "late_base": 0.12017369834671203,
+      "lead": 9,
+      "disruption_start": 417,
+      "disruption_length": 55,
+      "recovery_length": 43
+    },
+    "79": {
+      "late_base": 0.29419504949741593,
+      "lead": 17,
+      "disruption_start": 256,
+      "disruption_length": 32,
+      "recovery_length": 21
+    },
+    "80": {
+      "late_base": 0.2706153706487746,
+      "lead": 7,
+      "disruption_start": 417,
+      "disruption_length": 33,
+      "recovery_length": 39
+    },
+    "81": {
+      "late_base": 0.04057004980000901,
+      "lead": 18,
+      "disruption_start": 424,
+      "disruption_length": 31,
+      "recovery_length": 31
+    },
+    "82": {
+      "late_base": 0.16168451022866265,
+      "lead": 9,
+      "disruption_start": 493,
+      "disruption_length": 21,
+      "recovery_length": 45
+    },
+    "83": {
+      "late_base": 0.22810274479366555,
+      "lead": 10,
+      "disruption_start": 322,
+      "disruption_length": 20,
+      "recovery_length": 16
+    },
+    "84": {
+      "late_base": 0.0936076449272428,
+      "lead": 20,
+      "disruption_start": 408,
+      "disruption_length": 44,
+      "recovery_length": 25
+    },
+    "85": {
+      "late_base": 0.11604986181353412,
+      "lead": 20,
+      "disruption_start": 191,
+      "disruption_length": 57,
+      "recovery_length": 37
+    },
+    "86": {
+      "late_base": 0.12173374036441935,
+      "lead": 14,
+      "disruption_start": 260,
+      "disruption_length": 23,
+      "recovery_length": 40
+    },
+    "87": {
+      "late_base": 0.11670846879230762,
+      "lead": 13,
+      "disruption_start": 264,
+      "disruption_length": 56,
+      "recovery_length": 25
+    },
+    "88": {
+      "late_base": 0.30298746527082576,
+      "lead": 7,
+      "disruption_start": 425,
+      "disruption_length": 44,
+      "recovery_length": 39
+    },
+    "89": {
+      "late_base": 0.15076522839951378,
+      "lead": 19,
+      "disruption_start": 352,
+      "disruption_length": 43,
+      "recovery_length": 27
+    },
+    "90": {
+      "late_base": 0.12192160169540828,
+      "lead": 5,
+      "disruption_start": 525,
+      "disruption_length": 58,
+      "recovery_length": 18
+    },
+    "91": {
+      "late_base": 0.07111654177522536,
+      "lead": 16,
+      "disruption_start": 452,
+      "disruption_length": 49,
+      "recovery_length": 17
+    },
+    "92": {
+      "late_base": 0.20292978067635628,
+      "lead": 19,
+      "disruption_start": 274,
+      "disruption_length": 62,
+      "recovery_length": 18
+    },
+    "93": {
+      "late_base": 0.3070542514484619,
+      "lead": 20,
+      "disruption_start": 176,
+      "disruption_length": 52,
+      "recovery_length": 31
+    },
+    "94": {
+      "late_base": 0.18746714510181378,
+      "lead": 6,
+      "disruption_start": 141,
+      "disruption_length": 39,
+      "recovery_length": 36
+    },
+    "95": {
+      "late_base": 0.1218753974131851,
+      "lead": 20,
+      "disruption_start": 331,
+      "disruption_length": 55,
+      "recovery_length": 39
+    },
+    "96": {
+      "late_base": 0.3034722953851665,
+      "lead": 6,
+      "disruption_start": 364,
+      "disruption_length": 46,
+      "recovery_length": 30
+    },
+    "97": {
+      "late_base": 0.10788270486523063,
+      "lead": 13,
+      "disruption_start": 584,
+      "disruption_length": 64,
+      "recovery_length": 31
+    },
+    "98": {
+      "late_base": 0.09186252303710334,
+      "lead": 5,
+      "disruption_start": 477,
+      "disruption_length": 30,
+      "recovery_length": 21
+    },
+    "99": {
+      "late_base": 0.24719709833897657,
+      "lead": 6,
+      "disruption_start": 359,
+      "disruption_length": 64,
+      "recovery_length": 41
+    },
+    "100": {
+      "late_base": 0.057261716553290966,
+      "lead": 11,
+      "disruption_start": 517,
+      "disruption_length": 31,
+      "recovery_length": 31
+    }
+  },
+  "supplier_item_relationships": {
+    "1": [
+      77,
+      54
+    ],
+    "2": [
+      13,
+      32,
+      37
+    ],
+    "3": [
+      14
+    ],
+    "4": [
+      29,
+      44,
+      14,
+      38
+    ],
+    "5": [
+      8,
+      40,
+      35
+    ],
+    "6": [
+      2,
+      21,
+      90,
+      93
+    ],
+    "7": [
+      98,
+      45,
+      40,
+      77
+    ],
+    "8": [
+      35
+    ],
+    "9": [
+      72,
+      48,
+      52,
+      10
+    ],
+    "10": [
+      44,
+      89,
+      43,
+      91
+    ],
+    "11": [
+      29,
+      94,
+      98,
+      67
+    ],
+    "12": [
+      79
+    ],
+    "13": [
+      80,
+      11,
+      31,
+      57
+    ],
+    "14": [
+      89,
+      73
+    ],
+    "15": [
+      88,
+      27,
+      96,
+      62
+    ],
+    "16": [
+      98,
+      59,
+      39
+    ],
+    "17": [
+      26,
+      54
+    ],
+    "18": [
+      3,
+      17
+    ],
+    "19": [
+      48,
+      74
+    ],
+    "20": [
+      34
+    ],
+    "21": [
+      53,
+      64,
+      43
+    ],
+    "22": [
+      52,
+      65,
+      70,
+      85
+    ],
+    "23": [
+      80,
+      58,
+      35
+    ],
+    "24": [
+      100
+    ],
+    "25": [
+      35
+    ],
+    "26": [
+      36,
+      49
+    ],
+    "27": [
+      87,
+      91
+    ],
+    "28": [
+      53,
+      18,
+      13,
+      52
+    ],
+    "29": [
+      22
+    ],
+    "30": [
+      12,
+      72,
+      34
+    ],
+    "31": [
+      75,
+      15,
+      84
+    ],
+    "32": [
+      42,
+      4
+    ],
+    "33": [
+      53,
+      40,
+      5
+    ],
+    "34": [
+      30
+    ],
+    "35": [
+      57,
+      35,
+      37,
+      94
+    ],
+    "36": [
+      46
+    ],
+    "37": [
+      73
+    ],
+    "38": [
+      44,
+      15
+    ],
+    "39": [
+      93,
+      45,
+      94
+    ],
+    "40": [
+      43
+    ],
+    "41": [
+      38,
+      97,
+      49
+    ],
+    "42": [
+      45
+    ],
+    "43": [
+      35,
+      40,
+      48,
+      36
+    ],
+    "44": [
+      31
+    ],
+    "45": [
+      12,
+      81,
+      69,
+      53
+    ],
+    "46": [
+      58
+    ],
+    "47": [
+      92,
+      53,
+      51,
+      7
+    ],
+    "48": [
+      62,
+      31
+    ],
+    "49": [
+      71,
+      44,
+      22,
+      83
+    ],
+    "50": [
+      51,
+      63,
+      86
+    ],
+    "51": [
+      78,
+      55,
+      94,
+      24
+    ],
+    "52": [
+      43
+    ],
+    "53": [
+      92
+    ],
+    "54": [
+      4
+    ],
+    "55": [
+      3
+    ],
+    "56": [
+      59,
+      51
+    ],
+    "57": [
+      20,
+      44,
+      39,
+      23
+    ],
+    "58": [
+      58,
+      85,
+      62,
+      68
+    ],
+    "59": [
+      50
+    ],
+    "60": [
+      33
+    ],
+    "61": [
+      77,
+      12,
+      26,
+      93
+    ],
+    "62": [
+      27,
+      83,
+      71
+    ],
+    "63": [
+      82,
+      91,
+      72,
+      13
+    ],
+    "64": [
+      21
+    ],
+    "65": [
+      41
+    ],
+    "66": [
+      94,
+      91,
+      57,
+      77
+    ],
+    "67": [
+      73,
+      80
+    ],
+    "68": [
+      52,
+      27,
+      88
+    ],
+    "69": [
+      27,
+      28,
+      8,
+      9
+    ],
+    "70": [
+      77,
+      85,
+      52
+    ],
+    "71": [
+      7,
+      76,
+      63
+    ],
+    "72": [
+      53,
+      23,
+      13,
+      64
+    ],
+    "73": [
+      65,
+      34,
+      54
+    ],
+    "74": [
+      9
+    ],
+    "75": [
+      34,
+      17,
+      44,
+      90
+    ],
+    "76": [
+      98,
+      47
+    ],
+    "77": [
+      4,
+      28,
+      71,
+      67
+    ],
+    "78": [
+      24,
+      12,
+      70
+    ],
+    "79": [
+      50,
+      6,
+      57
+    ],
+    "80": [
+      29,
+      66
+    ],
+    "81": [
+      76,
+      79,
+      15
+    ],
+    "82": [
+      30,
+      11
+    ],
+    "83": [
+      85,
+      32,
+      98,
+      47
+    ],
+    "84": [
+      67,
+      76,
+      41
+    ],
+    "85": [
+      57,
+      49,
+      71
+    ],
+    "86": [
+      24,
+      76,
+      31
+    ],
+    "87": [
+      25,
+      58,
+      86,
+      94
+    ],
+    "88": [
+      60,
+      34,
+      68
+    ],
+    "89": [
+      77,
+      92,
+      62,
+      74
+    ],
+    "90": [
+      73,
+      19,
+      66
+    ],
+    "91": [
+      50
+    ],
+    "92": [
+      83,
+      27,
+      31
+    ],
+    "93": [
+      16
+    ],
+    "94": [
+      25
+    ],
+    "95": [
+      66
+    ],
+    "96": [
+      57,
+      15,
+      69,
+      3
+    ],
+    "97": [
+      43
+    ],
+    "98": [
+      91
+    ],
+    "99": [
+      98,
+      33
+    ],
+    "100": [
+      82,
+      93
+    ],
+    "101": [
+      59,
+      22,
+      82,
+      18
+    ],
+    "102": [
+      55
+    ],
+    "103": [
+      27,
+      67,
+      48,
+      85
+    ],
+    "104": [
+      45
+    ],
+    "105": [
+      54,
+      3,
+      46
+    ],
+    "106": [
+      83
+    ],
+    "107": [
+      95
+    ],
+    "108": [
+      63
+    ],
+    "109": [
+      5,
+      73,
+      93,
+      100
+    ],
+    "110": [
+      82
+    ],
+    "111": [
+      71,
+      85,
+      86,
+      67
+    ],
+    "112": [
+      74,
+      11,
+      49
+    ],
+    "113": [
+      62,
+      88,
+      35
+    ],
+    "114": [
+      57,
+      30,
+      59
+    ],
+    "115": [
+      95,
+      88
+    ],
+    "116": [
+      41,
+      28,
+      74
+    ],
+    "117": [
+      32,
+      77
+    ],
+    "118": [
+      56
+    ],
+    "119": [
+      97,
+      65
+    ],
+    "120": [
+      52,
+      35,
+      20
+    ],
+    "121": [
+      80,
+      50,
+      72
+    ],
+    "122": [
+      13,
+      61,
+      42
+    ],
+    "123": [
+      57,
+      15,
+      90
+    ],
+    "124": [
+      10,
+      43,
+      56
+    ],
+    "125": [
+      70,
+      17
+    ],
+    "126": [
+      87,
+      22,
+      50,
+      13
+    ],
+    "127": [
+      89,
+      22,
+      41
+    ],
+    "128": [
+      11,
+      81,
+      94
+    ],
+    "129": [
+      74
+    ],
+    "130": [
+      92,
+      66,
+      97,
+      47
+    ],
+    "131": [
+      91,
+      90,
+      11,
+      78
+    ],
+    "132": [
+      9,
+      85,
+      24
+    ],
+    "133": [
+      42,
+      72,
+      6
+    ],
+    "134": [
+      40,
+      76,
+      18,
+      64
+    ],
+    "135": [
+      5,
+      99,
+      68
+    ],
+    "136": [
+      15
+    ],
+    "137": [
+      98,
+      58,
+      92
+    ],
+    "138": [
+      28,
+      5
+    ],
+    "139": [
+      4,
+      65,
+      16
+    ],
+    "140": [
+      64,
+      76,
+      77,
+      94
+    ],
+    "141": [
+      29,
+      52
+    ],
+    "142": [
+      29,
+      73,
+      91,
+      72
+    ],
+    "143": [
+      49,
+      59
+    ],
+    "144": [
+      26,
+      85,
+      40
+    ],
+    "145": [
+      62,
+      19,
+      37,
+      61
+    ],
+    "146": [
+      46,
+      34
+    ],
+    "147": [
+      1,
+      28,
+      57,
+      74
+    ],
+    "148": [
+      21,
+      78,
+      74,
+      20
+    ],
+    "149": [
+      28,
+      38
+    ],
+    "150": [
+      28,
+      26,
+      67
+    ],
+    "151": [
+      39
+    ],
+    "152": [
+      78,
+      3,
+      6
+    ],
+    "153": [
+      49
+    ],
+    "154": [
+      63,
+      69
+    ],
+    "155": [
+      41,
+      84,
+      70
+    ],
+    "156": [
+      41
+    ],
+    "157": [
+      40,
+      16,
+      88
+    ],
+    "158": [
+      31,
+      85
+    ],
+    "159": [
+      99
+    ],
+    "160": [
+      98,
+      82
+    ],
+    "161": [
+      60,
+      33
+    ],
+    "162": [
+      10,
+      17,
+      11,
+      2
+    ],
+    "163": [
+      50
+    ],
+    "164": [
+      31,
+      66,
+      69
+    ],
+    "165": [
+      75,
+      91,
+      7
+    ],
+    "166": [
+      36,
+      95,
+      74
+    ],
+    "167": [
+      82,
+      16,
+      46,
+      96
+    ],
+    "168": [
+      92,
+      87,
+      83
+    ],
+    "169": [
+      83,
+      62,
+      78
+    ],
+    "170": [
+      41,
+      100
+    ],
+    "171": [
+      24
+    ],
+    "172": [
+      19,
+      66,
+      74,
+      6
+    ],
+    "173": [
+      96,
+      3,
+      46
+    ],
+    "174": [
+      10,
+      52,
+      83
+    ],
+    "175": [
+      7
+    ],
+    "176": [
+      34,
+      41
+    ],
+    "177": [
+      53,
+      43
+    ],
+    "178": [
+      85,
+      42
+    ],
+    "179": [
+      3
+    ],
+    "180": [
+      22,
+      89
+    ],
+    "181": [
+      35,
+      99
+    ],
+    "182": [
+      87,
+      29
+    ],
+    "183": [
+      96
+    ],
+    "184": [
+      29,
+      96,
+      89,
+      59
+    ],
+    "185": [
+      71,
+      65,
+      36
+    ],
+    "186": [
+      7,
+      60
+    ],
+    "187": [
+      27,
+      62,
+      60,
+      89
+    ],
+    "188": [
+      72
+    ],
+    "189": [
+      86,
+      31,
+      21
+    ],
+    "190": [
+      31
+    ],
+    "191": [
+      13
+    ],
+    "192": [
+      91,
+      100,
+      69,
+      41
+    ],
+    "193": [
+      43,
+      58,
+      49
+    ],
+    "194": [
+      58,
+      28,
+      12
+    ],
+    "195": [
+      21,
+      95
+    ],
+    "196": [
+      51
+    ],
+    "197": [
+      23,
+      16,
+      24
+    ],
+    "198": [
+      53,
+      41
+    ],
+    "199": [
+      7,
+      47
+    ],
+    "200": [
+      46,
+      24,
+      68
+    ]
+  },
+  "notes": [
+    "Supplier-item mapping and supplier latent profiles are generator metadata, not source-schema tables.",
+    "Validation against synthetic rules does not establish real-world fidelity or representativeness of HCA Healthcare."
+  ]
+}

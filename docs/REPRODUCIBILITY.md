@@ -1,4 +1,42 @@
-﻿# Reproducibility and Execution Guide
+# Reproducibility and Execution Guide
+
+## Final submission reconciliation — November 27, 2026
+
+This document contains historical project evidence. Where earlier
+statements conflict with the following checkpoint, the checkpoint
+takes precedence.
+
+- Current application: app/app_3screen_week12_filters.py.
+- Week 12 fresh-clone installation and three-screen navigation
+  were previously documented under T27.
+- The subsequent T05 wording revision was tested locally.
+- Final reported validation status: 26 Pass, 2 Partial pass,
+  and 0 Not tested.
+- T03, T15 and T18 remain project-owner reported passes pending
+  attachment of original participant scoring records.
+- T08 and T23 remain documented limitations.
+- On November 26, the original regression test partition and
+  frozen model hashes were authenticated.
+- Held-out evaluation covered 29,160 scenario rows, 9,720
+  PO-review groups and 5,392 distinct purchase orders.
+- Revised KPI 2 held-out MAE: 1.6381421841 shortage units.
+- Revised KPI 3 held-out MAE: 19.3526963872 monetary units.
+- Both revised methods produced zero scenario-order violations.
+- No model retraining or test-set tuning was performed.
+- KPI 1 was not independently rescored in that evaluation.
+- The original database and three frozen models remain unchanged.
+- The technical checkpoint was published in commit 2ff1b61.
+
+The results concern synthetic data and simulated outcomes.
+Historical training reconstructions do not establish byte-identical
+reproduction of the frozen models.
+
+The current evidence is documented in the root README, final
+validation matrix, validation memo and Predictive_Final_Evidence
+directory.
+
+---
+
 
 ## 1. Project scope
 
@@ -173,3 +211,29 @@ Historical release tests and their results are described in README.md.
 
 For model-selection details, see [Model Evaluation and Selection](MODEL_EVALUATION_REPORT.md).
 For data-sharing restrictions, see [Data and Model Sharing](DATA_SHARING.md).
+
+
+## Optional reproduction of authenticated held-out evaluation
+
+From the repository root, using the documented Python environment:
+
+    python validation/week12/Predictive_Final_Evidence/reproduce_authenticated_heldout.py
+
+This procedure authenticates the original test partition and all three
+frozen models before evaluating KPI 2 and KPI 3.
+
+It compares performance metrics and scenario-order violations with
+the November 26 authenticated evaluation record.
+
+No fitting, tuning or database modification is performed.
+KPI 1 is authenticated but not independently rescored.
+
+New reports are written outside the repository.
+
+This portable procedure was prepared after the authenticated
+evaluation for final academic submission. It is not the original
+November 26 evaluation script. Its execution status must be
+distinguished from the existing authenticated evaluation evidence.
+
+For optional synthetic-data regeneration and independent database
+validation, see ../data_generation/README.md.

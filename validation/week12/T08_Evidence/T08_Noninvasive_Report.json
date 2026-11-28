@@ -1,0 +1,131 @@
+{
+  "source_generator": "generate_supplier_risk(4).py",
+  "source_db": "/mnt/data/t08_work/Supplier-DSS-GitHub/supplier_risk_output/supplier_risk.db",
+  "historical_scenarios": 30,
+  "historical_pass": 30,
+  "historical_failures": [],
+  "boundary": [
+    {
+      "name": "zero_demand",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "no_inventory",
+      "expected": [
+        3,
+        6
+      ],
+      "actual": [
+        3,
+        6.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "receipt_before_demand",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "receipt_on_horizon",
+      "expected": [
+        2,
+        4
+      ],
+      "actual": [
+        2,
+        4.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "receipt_after_horizon",
+      "expected": [
+        3,
+        6
+      ],
+      "actual": [
+        3,
+        6.0
+      ],
+      "pass": true
+    },
+    {
+      "name": "other_receipt",
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2.0
+      ],
+      "pass": true
+    }
+  ],
+  "invalid_simulate_inputs": [
+    {
+      "name": "negative_inventory",
+      "rejected": false,
+      "returned": "(2, 3.0)"
+    },
+    {
+      "name": "negative_demand",
+      "rejected": false,
+      "returned": "(0, 0.0)"
+    },
+    {
+      "name": "negative_order_qty",
+      "rejected": false,
+      "returned": "(2, 3.0)"
+    },
+    {
+      "name": "negative_other_receipt",
+      "rejected": false,
+      "returned": "(2, 4.0)"
+    },
+    {
+      "name": "nonfinite_daily",
+      "rejected": false,
+      "returned": "(0, 0.0)"
+    },
+    {
+      "name": "reversed_horizon",
+      "rejected": false,
+      "returned": "(0, 0.0)"
+    }
+  ],
+  "isolated_schema_constraint_checks": [
+    {
+      "table": "inventory",
+      "invalid_value": -1,
+      "rejected": true
+    },
+    {
+      "table": "demand",
+      "invalid_value": -1,
+      "rejected": true
+    },
+    {
+      "table": "orders",
+      "invalid_value": -1,
+      "rejected": true
+    }
+  ],
+  "note": "Original project files and database were read-only. SQLite checks use a separate in-memory copy of the relevant constraints. Invalid simulation inputs are diagnostic findings, not necessarily a requirement to change generator."
+}
