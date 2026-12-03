@@ -240,3 +240,17 @@ Additional recovered functional evidence:
 - [T08 simulator validation](validation/week12/T08_Evidence/)
 
 See the reproducibility guide for optional analytical reproduction.
+
+
+## Early project development — Weeks 1–6
+
+The original pre-implementation research deliverables document
+the evolution of the project from initial ideas and literature
+review to project selection, data sourcing, data synthesis
+planning and interface design.
+
+- [Project development archive — Weeks 1–6](docs/project_development/README.md)
+
+These historical documents preserve the earlier research
+decisions and proposed designs. The final research report and
+technical documentation describe the implemented system.
